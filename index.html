@@ -1466,8 +1466,8 @@
               <div style="font-weight:900;font-size:1.1rem;color:#0369a1;" id="setupQuizTitle">-</div>
               <div style="font-size:0.92rem;color:#475569;margin:4px 0 8px;" id="setupQuizDesc">-</div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.85rem;font-weight:800;">
-                <span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;" id="setupQuizSubject">IPAS / PPKn</span>
-                <span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;" id="setupQuizTotal">12 Soal Tersedia</span>
+                <span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;" id="setupQuizSubject">IPAS</span>
+                <span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;" id="setupQuizTotal">20 Soal Tersedia</span>
               </div>
             </div>
             <p style="font-size:0.9rem;color:#475569;margin-bottom:12px;">
@@ -1990,10 +1990,10 @@
 
     const DEFAULT_QUIZ_DATA = {
       meta: {
-        title: 'Kearifan Lokal & Keragaman Budaya (Konteks Bontang & Kaltim)',
-        subject: 'IPAS / Pendidikan Pancasila',
+        title: 'Kearifan Lokal dan Keragaman Budaya Indonesia (Konteks Bontang & Kaltim)',
+        subject: 'IPAS',
         grade: '4 SD',
-        topic: 'Kearifan Lokal dan Keragaman Budaya di Indonesia',
+        topic: 'Kearifan Lokal dan Keragaman Budaya Indonesia',
         description: 'Jelajahi kepulauan Nusantara dari Sabang sampai Merauke sambil mengenal budaya khas Bontang, Kalimantan Timur, dan keragaman Indonesia.'
       },
       questions: [
@@ -2792,9 +2792,9 @@
        ========================================================================== */
     function syncMetaFromInputs() {
       quizData.meta.title = document.getElementById('metaTitle').value.trim() || 'Petualangan Kearifan Lokal & Keragaman Budaya Indonesia';
-      quizData.meta.subject = document.getElementById('metaSubject').value.trim() || 'IPAS / Pendidikan Pancasila';
+      quizData.meta.subject = document.getElementById('metaSubject').value.trim() || 'IPAS';
       quizData.meta.grade = document.getElementById('metaGrade').value.trim() || '4 SD';
-      quizData.meta.topic = document.getElementById('metaTopic').value.trim() || 'Budaya & Tradisi Nusantara';
+      quizData.meta.topic = document.getElementById('metaTopic').value.trim() || 'Kearifan Lokal dan Keragaman Budaya Indonesia';
       quizData.meta.description = document.getElementById('metaDesc').value.trim();
     }
 
@@ -2998,9 +2998,9 @@
           quizData = {
             meta: {
               title: (parsed.meta && parsed.meta.title) || 'Kuis Impor Petualangan Nusantara',
-              subject: (parsed.meta && parsed.meta.subject) || 'IPAS / Pendidikan Pancasila',
+              subject: (parsed.meta && parsed.meta.subject) || 'IPAS',
               grade: (parsed.meta && parsed.meta.grade) || '4 SD',
-              topic: (parsed.meta && parsed.meta.topic) || 'Budaya Nusantara',
+              topic: (parsed.meta && parsed.meta.topic) || 'Kearifan Lokal dan Keragaman Budaya Indonesia',
               description: (parsed.meta && parsed.meta.description) || ''
             },
             questions: validQuestions
