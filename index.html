@@ -1246,19 +1246,416 @@
     .recap-item.is-wrong { border-left: 8px solid #ef4444; background: #fffafa; }
 
     /* ==========================================================================
-       12. MODALS & TOAST NOTIFICATIONS
+       13. MODE GAME KEDUA: COCOKKAN GAMBAR BUDAYA (TAP-TO-CONNECT + GARIS SVG)
        ========================================================================== */
+    .mode-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 760px;
+      margin: 0 auto 18px;
+    }
+
+    @media (max-width: 680px) {
+      .mode-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-choice-card {
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: center;
+      cursor: pointer;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .mode-choice-card:hover {
+      transform: translateY(-4px);
+      filter: brightness(1.04);
+    }
+
+    .mode-choice-card:active {
+      transform: translateY(3px);
+    }
+
+    .mode-choice-card.mode-explore {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 7px 0 #065f46;
+    }
+
+    .mode-choice-card.mode-match {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 7px 0 #1e3a8a;
+    }
+
+    .mode-choice-icon {
+      font-size: 2.7rem;
+      line-height: 1;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.2));
+    }
+
+    .mode-choice-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+    }
+
+    .mode-choice-desc {
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0.95;
+      line-height: 1.35;
+    }
+
+    /* Arena Papan Mencocokkan Gambar & Deskripsi */
+    .match-board-wrapper {
+      position: relative;
+      background: #f0f9ff;
+      border: 4px solid #bae6fd;
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .match-columns {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 44px;
+      z-index: 2;
+    }
+
+    @media (max-width: 720px) {
+      .match-columns {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 24px;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-col-header {
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .match-card {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 0 #cbd5e1;
+      display: flex;
+      align-items: center;
+      min-height: 106px;
+      user-select: none;
+    }
+
+    .match-card:hover:not(.matched) {
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .match-card.selected {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 4px 0 #d97706;
+      transform: scale(1.02);
+    }
+
+    .match-card.matched {
+      border-color: #16a34a;
+      background: #dcfce7;
+      box-shadow: 0 4px 0 #16a34a;
+      cursor: default;
+    }
+
+    .match-card.wrong-shake {
+      border-color: #ef4444;
+      background: #fee2e2;
+      animation: shakeCard 0.38s ease;
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .match-left-card {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding-right: 18px;
+    }
+
+    .match-svg-box {
+      width: 112px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 520px) {
+      .match-svg-box { width: 88px; height: 64px; }
+      .match-card { min-height: 96px; padding: 8px 10px; }
+    }
+
+    .match-clue-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .match-right-card {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding-left: 18px;
+    }
+
+    .match-name-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .match-region-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin: 3px 0 4px;
+    }
+
+    .match-desc-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.32;
+    }
+
+    /* Titik Sambung (Anchor Dot) di Sisi Kartu */
+    .anchor-dot {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #94a3b8;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      z-index: 4;
+    }
+
+    .match-left-card .anchor-dot { right: -9px; }
+    .match-right-card .anchor-dot { left: -9px; }
+    .match-card.selected .anchor-dot { background: #f59e0b; transform: translateY(-50%) scale(1.25); }
+    .match-card.matched .anchor-dot { background: #16a34a; }
+
+    /* SVG Overlay Garis Penghubung */
+    .match-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Tab Menu Guru */
+    .teacher-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .teacher-tab-btn {
+      font-family: var(--font-round);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .teacher-tab-btn.active {
+      background: #0ea5e9;
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0369a1;
+    }
+
+    /* Tabel Rekap Nilai Siswa & Modal */
+    .rekap-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .rekap-stat-box {
+      background: #f0f9ff;
+      border: 3px solid #7dd3fc;
+      border-radius: 18px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .rekap-stat-box .val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0369a1;
+    }
+
+    .rekap-stat-box .lbl {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .rekap-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.92rem;
+    }
+
+    .rekap-table th {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 900;
+      text-align: left;
+      padding: 12px 14px;
+    }
+
+    .rekap-table td {
+      padding: 10px 14px;
+      border-bottom: 2px solid #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .rekap-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .predikat-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .predikat-sb { background: #dcfce7; color: #15803d; }
+    .predikat-b  { background: #dbeafe; color: #1d4ed8; }
+    .predikat-c  { background: #fef3c7; color: #b45309; }
+    .predikat-pb { background: #fee2e2; color: #b91c1c; }
+
+    /* Status Sinkronisasi Cloud Google Sheets */
+    .cloud-sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 auto 18px;
+      max-width: 680px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      border: 3px solid #38bdf8;
+      background: #f0f9ff;
+      color: #0369a1;
+      box-shadow: 0 4px 0 #bae6fd;
+    }
+
+    .cloud-sync-banner.synced {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      color: #15803d;
+      box-shadow: 0 4px 0 #bbf7d0;
+    }
+
+    .cloud-sync-banner.sync-error {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+      box-shadow: 0 4px 0 #fde68a;
+    }
+
+    .cloud-config-card {
+      background: #f0f9ff;
+      border: 3px solid #38bdf8;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    /* Modal & Toast Styling */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(3px);
-      z-index: 90;
+      z-index: 110;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      overflow-y: auto;
     }
 
     .modal-backdrop.active {
@@ -1268,13 +1665,13 @@
     .modal-box {
       background: #ffffff;
       border-radius: 26px;
-      border: 4px solid #f59e0b;
-      max-width: 680px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      padding: 22px;
       width: 100%;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
       animation: popIn 0.25s ease;
     }
 
@@ -1282,42 +1679,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 3px dashed #e2e8f0;
+      border-bottom: 3px dashed #cbd5e1;
     }
 
     .toast-container {
       position: fixed;
       bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
+      right: 20px;
+      z-index: 150;
       display: flex;
       flex-direction: column;
       gap: 8px;
       pointer-events: none;
-      width: 90%;
-      max-width: 440px;
     }
 
     .toast {
-      background: #1e293b;
+      background: #0f172a;
       color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 16px;
       font-weight: 800;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      border: 2px solid #facc15;
-      animation: popIn 0.2s ease;
-    }
-
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 80;
+      font-size: 0.94rem;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
@@ -1364,18 +1751,31 @@
         <div class="hero-badge">🇮🇩 Ekspedisi Edukasi IPAS Kelas 4 SD</div>
         <h1 class="hero-title">PETUALANGAN NUSANTARA:</h1>
         <h2 class="hero-subtitle">Jejak Budaya Indonesia!</h2>
-        <div class="hero-tagline">🧭 Jelajahi Pulaunya, Cintai Budayanya! 🏝️</div>
+        <div class="hero-tagline">🧭 Cinta Budaya, Jelajahi Nusantara! 🏝️</div>
 
-        <div class="menu-buttons">
-          <button class="btn btn-green btn-lg" onclick="goToSetup()">
-            <span>🗺️</span>
-            <span>Mulai Petualangan</span>
+        <!-- 2 Pilihan Game Utama -->
+        <div class="mode-cards-grid">
+          <div class="mode-choice-card mode-explore" onclick="goToSetup()">
+            <div class="mode-choice-icon">🗺️</div>
+            <div class="mode-choice-title">1. Jelajah Peta Nusantara</div>
+            <div class="mode-choice-desc">Jawab kuis pilihan ganda untuk membuka jalur pulau dari Sabang sampai Merauke!</div>
+            <span class="btn btn-amber btn-sm" style="margin-top:4px;">Mainkan Jelajah Peta ➔</span>
+          </div>
+
+          <div class="mode-choice-card mode-match" onclick="goToMatchSetup()">
+            <div class="mode-choice-icon">🖼️</div>
+            <div class="mode-choice-title">2. Cocokkan Gambar Budaya</div>
+            <div class="mode-choice-desc">Hubungkan ilustrasi gambar rumah adat, makanan khas &amp; pakaian adat dengan nama dan deskripsinya!</div>
+            <span class="btn btn-amber btn-sm" style="margin-top:4px;">Mainkan Cocok Gambar ➔</span>
+          </div>
+        </div>
+
+        <div class="menu-buttons" style="margin-bottom:16px;">
+          <button class="btn btn-amber" onclick="goToTeacher()">
+            <span>👩‍🏫</span>
+            <span>Buat / Edit Kuis &amp; Kartu (Menu Guru)</span>
           </button>
-          <button class="btn btn-amber btn-lg" onclick="goToTeacher()">
-            <span>📝</span>
-            <span>Buat / Edit Kuis (Menu Guru)</span>
-          </button>
-          <button class="btn btn-blue btn-lg" onclick="openHelpModal()">
+          <button class="btn btn-slate" onclick="openHelpModal()">
             <span>📖</span>
             <span>Petunjuk Bermain</span>
           </button>
@@ -1383,8 +1783,9 @@
 
         <div class="quiz-status-banner">
           <span>📚 Paket Ekspedisi Aktif:</span>
-          <strong id="homeQuizTitle">Petualangan Kearifan Lokal &amp; Keragaman Budaya Indonesia</strong>
-          <span id="homeQuizCount" style="background:#dcfce7;color:#166534;padding:2px 10px;border-radius:999px;">12 Pos Siap</span>
+          <strong id="homeQuizTitle">Kearifan Lokal dan Keragaman Budaya Indonesia (Konteks Bontang &amp; Kaltim)</strong>
+          <span id="homeQuizCount" style="background:#dcfce7;color:#166534;padding:2px 10px;border-radius:999px;">20 Pos Siap</span>
+          <span id="homeMatchCount" style="background:#dbeafe;color:#1e40af;padding:2px 10px;border-radius:999px;">20 Kartu Gambar</span>
         </div>
 
         <!-- Ilustrasi Animasi Penjelajah Melintasi Pulau-Pulau Mini -->
@@ -1415,31 +1816,30 @@
     </section>
 
     <!-- ======================================================================
-         SCREEN 2: PENGATURAN PETUALANGAN
+         SCREEN 2A: PENGATURAN JELAJAH PETA NUSANTARA
          ====================================================================== -->
     <section id="screenSetup" class="screen">
       <div class="card">
         <div class="section-header">
-          <h2 class="section-title">🧭 Pengaturan Ekspedisi Nusantara</h2>
+          <h2 class="section-title">🗺️ Pengaturan Jelajah Peta Nusantara</h2>
           <button class="btn btn-slate btn-sm" onclick="goHome()">⬅ Kembali ke Menu</button>
         </div>
 
         <div class="setup-grid">
-          <!-- Kolom Kiri: Mode & Aturan -->
           <div class="setup-box">
-            <h3>🗺️ Mode &amp; Jalur Petualangan</h3>
+            <h3>⚙️ Aturan Ekspedisi</h3>
 
             <div class="form-group">
-              <label class="form-label">Pilih Mode Ekspedisi:</label>
-              <div class="pill-group" id="modeSelector">
-                <div class="pill-option" data-val="1P" onclick="selectPill('mode', '1P', this)">🧭 1 Penjelajah (Mandiri)</div>
-                <div class="pill-option active" data-val="2P" onclick="selectPill('mode', '2P', this)">🏕️ 2 Tim / 2 Pemain (Bergantian)</div>
+              <label class="form-label">Mode Permainan:</label>
+              <div class="pill-group">
+                <div class="pill-option" data-val="1P" onclick="selectPill('mode', '1P', this)">🧭 1 Pemain (Mandiri)</div>
+                <div class="pill-option active" data-val="2P" onclick="selectPill('mode', '2P', this)">🏕️ 2 Tim / 2 Pemain</div>
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label">Jumlah Pos Tantangan (Per Tim):</label>
-              <div class="pill-group" id="countSelector">
+              <div class="pill-group">
                 <div class="pill-option" data-val="5" onclick="selectPill('count', 5, this)">5 Pos</div>
                 <div class="pill-option active" data-val="10" onclick="selectPill('count', 10, this)">10 Pos</div>
                 <div class="pill-option" data-val="15" onclick="selectPill('count', 15, this)">15 Pos</div>
@@ -1449,148 +1849,341 @@
 
             <div class="form-group" style="margin-bottom:0;">
               <label class="form-label">Waktu Menjawab Tiap Pos:</label>
-              <div class="pill-group" id="timeSelector">
-                <div class="pill-option" data-val="15" onclick="selectPill('time', 15, this)">15 Detik</div>
-                <div class="pill-option active" data-val="20" onclick="selectPill('time', 20, this)">20 Detik</div>
-                <div class="pill-option" data-val="30" onclick="selectPill('time', 30, this)">30 Detik</div>
-                <div class="pill-option" data-val="45" onclick="selectPill('time', 45, this)">45 Detik</div>
-                <div class="pill-option" data-val="0" onclick="selectPill('time', 0, this)">🌿 Santai (Tanpa Batas)</div>
+              <div class="pill-group">
+                <div class="pill-option" data-val="15" onclick="selectPill('time', 15, this)">15 dtk</div>
+                <div class="pill-option active" data-val="20" onclick="selectPill('time', 20, this)">20 dtk</div>
+                <div class="pill-option" data-val="30" onclick="selectPill('time', 30, this)">30 dtk</div>
+                <div class="pill-option" data-val="45" onclick="selectPill('time', 45, this)">45 dtk</div>
+                <div class="pill-option" data-val="0" onclick="selectPill('time', 0, this)">Santai</div>
               </div>
             </div>
           </div>
 
-          <!-- Kolom Kanan: Info Paket Kuis -->
           <div class="setup-box">
-            <h3>📚 Peta Materi yang Dijelajahi</h3>
-            <div style="background:#ffffff;border:2px solid #cbd5e1;border-radius:16px;padding:14px;margin-bottom:12px;">
-              <div style="font-weight:900;font-size:1.1rem;color:#0369a1;" id="setupQuizTitle">-</div>
-              <div style="font-size:0.92rem;color:#475569;margin:4px 0 8px;" id="setupQuizDesc">-</div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.85rem;font-weight:800;">
-                <span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;" id="setupQuizSubject">IPAS</span>
-                <span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;" id="setupQuizTotal">20 Soal Tersedia</span>
+            <h3>📚 Paket Soal Aktif</h3>
+            <div style="background:#f0f9ff;border:2px solid #7dd3fc;border-radius:16px;padding:14px;">
+              <div style="font-weight:900;color:#0369a1;font-size:1.05rem;margin-bottom:4px;" id="setupQuizTitle">Kearifan Lokal dan Keragaman Budaya Indonesia</div>
+              <div style="font-size:0.88rem;font-weight:800;color:#0284c7;margin-bottom:6px;" id="setupQuizSubject">IPAS • Kelas 4 SD</div>
+              <p style="font-size:0.9rem;color:#334155;margin-bottom:10px;" id="setupQuizDesc">Jelajahi kepulauan Nusantara dari Sabang sampai Merauke.</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <span class="key-badge" id="setupQuizTotal">20 Soal Tersedia</span>
+                <button class="btn btn-amber btn-sm" onclick="goToTeacher()">✏️ Edit Soal</button>
               </div>
             </div>
-            <p style="font-size:0.9rem;color:#475569;margin-bottom:12px;">
-              💡 <em>Setiap jawaban benar akan membuka titik pulau baru dari Sumatera hingga Papua dan mengumpulkan Lencana Budaya!</em>
-            </p>
-            <button class="btn btn-amber btn-sm" onclick="goToTeacher()">✏️ Ubah / Tambah Soal Kuis</button>
           </div>
         </div>
 
-        <!-- Kustomisasi Penjelajah 1 & Penjelajah 2 -->
+        <!-- Kustomisasi Karakter & Nama Tim -->
         <div class="player-custom-grid" id="playerCustomGrid">
-          <!-- Penjelajah 1 -->
           <div class="player-card-setup p1">
-            <h3 style="color:#b45309;margin-bottom:10px;">🧭 Tim 1 / Penjelajah A</h3>
+            <h3 style="margin-bottom:10px;color:#b45309;">🧭 Penjelajah / Tim 1</h3>
             <div class="avatar-preview-stage" id="previewAvatar1"></div>
             <div class="form-group">
               <label class="form-label">Nama Tim / Penjelajah 1:</label>
-              <input type="text" class="form-control" id="inputName1" value="Tim Garuda" maxlength="22" placeholder="Masukkan nama tim..." />
+              <input type="text" class="form-control" id="inputName1" value="Tim Garuda" maxlength="22" />
             </div>
             <div class="form-group">
               <label class="form-label">Pilih Karakter Penjelajah:</label>
               <select class="form-control" id="selectCharType1" onchange="updateAvatarPreview(1)">
-                <option value="rimba">🎒 Penjelajah Rimba</option>
+                <option value="rimba">🌿 Penjelajah Rimba</option>
                 <option value="bahari">⚓ Kapten Bahari</option>
-                <option value="putri">🌺 Putri Nusantara</option>
+                <option value="putri">👑 Putri Nusantara</option>
                 <option value="ksatria">🦅 Ksatria Garuda</option>
               </select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">Warna Pakaian &amp; Aksesoris:</label>
+              <label class="form-label">Warna Pakaian:</label>
               <div class="color-swatches" id="swatches1"></div>
             </div>
           </div>
 
-          <!-- Penjelajah 2 (Default Aktif untuk Mode 2 Tim) -->
           <div class="player-card-setup p2" id="p2SetupCard">
-            <h3 style="color:#047857;margin-bottom:10px;">🏕️ Tim 2 / Penjelajah B</h3>
+            <h3 style="margin-bottom:10px;color:#047857;">🏕️ Penjelajah / Tim 2</h3>
             <div class="avatar-preview-stage" id="previewAvatar2"></div>
             <div class="form-group">
               <label class="form-label">Nama Tim / Penjelajah 2:</label>
-              <input type="text" class="form-control" id="inputName2" value="Tim Komodo" maxlength="22" placeholder="Masukkan nama tim..." />
+              <input type="text" class="form-control" id="inputName2" value="Tim Komodo" maxlength="22" />
             </div>
             <div class="form-group">
               <label class="form-label">Pilih Karakter Penjelajah:</label>
               <select class="form-control" id="selectCharType2" onchange="updateAvatarPreview(2)">
                 <option value="bahari">⚓ Kapten Bahari</option>
-                <option value="rimba">🎒 Penjelajah Rimba</option>
-                <option value="putri">🌺 Putri Nusantara</option>
+                <option value="rimba">🌿 Penjelajah Rimba</option>
+                <option value="putri">👑 Putri Nusantara</option>
                 <option value="ksatria">🦅 Ksatria Garuda</option>
               </select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">Warna Pakaian &amp; Aksesoris:</label>
+              <label class="form-label">Warna Pakaian:</label>
               <div class="color-swatches" id="swatches2"></div>
             </div>
           </div>
         </div>
 
-        <div style="text-align:center;margin-top:24px;">
+        <div style="text-align:center;margin-top:22px;">
           <button class="btn btn-green btn-lg" onclick="startExpedition()" style="min-width:270px;">
-            <span>🧭</span>
-            <span>BERANGKAT MENJELAJAH!</span>
+            <span>🚀</span>
+            <span>MULAI JELAJAH PETA!</span>
           </button>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SCREEN 3: MENU GURU (BUAT / EDIT KUIS)
+         SCREEN 2B: PENGATURAN GAME COCOKKAN GAMBAR BUDAYA
+         ====================================================================== -->
+    <section id="screenMatchSetup" class="screen">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">🖼️ Pengaturan Game Cocokkan Gambar Budaya</h2>
+          <button class="btn btn-slate btn-sm" onclick="goHome()">⬅ Kembali ke Menu</button>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-box">
+            <h3>🎮 Mode &amp; Kategori Kartu Budaya</h3>
+
+            <div class="form-group">
+              <label class="form-label">Pilih Mode Bermain:</label>
+              <div class="pill-group" id="matchModeSelector">
+                <div class="pill-option" data-val="1P" onclick="selectMatchPill('mode', '1P', this)">🧭 1 Pemain (Mandiri)</div>
+                <div class="pill-option active" data-val="2P" onclick="selectMatchPill('mode', '2P', this)">🏕️ 2 Tim / 2 Pemain (Bergantian)</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Pilih Kategori Budaya Nusantara:</label>
+              <select class="form-control" id="matchCategorySelect">
+                <option value="all">🌈 Semua Kategori (Rumah Adat, Makanan, Pakaian &amp; Seni)</option>
+                <option value="rumah">🏠 Rumah Adat &amp; Deskripsinya</option>
+                <option value="makanan">🍲 Makanan Khas Daerah</option>
+                <option value="pakaian">👘 Pakaian Adat &amp; Upacara Tradisi</option>
+                <option value="seni">🎶 Tarian, Alat Musik &amp; Tempat Ibadah</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Jumlah Pasangan Gambar per Ronde:</label>
+              <div class="pill-group" id="matchPairsSelector" style="margin-bottom:12px;">
+                <div class="pill-option active" data-val="4" onclick="selectMatchPill('pairsPerRound', 4, this)">4 Pasang / Ronde</div>
+                <div class="pill-option" data-val="6" onclick="selectMatchPill('pairsPerRound', 6, this)">6 Pasang / Ronde</div>
+              </div>
+              <label class="form-label">Jumlah Ronde / Paket Soal:</label>
+              <div class="pill-group" id="matchRoundsSelector">
+                <div class="pill-option active" data-val="2" onclick="selectMatchPill('rounds', 2, this)">2 Ronde (8 Soal)</div>
+                <div class="pill-option" data-val="3" onclick="selectMatchPill('rounds', 3, this)">3 Ronde (12 Soal)</div>
+                <div class="pill-option" data-val="5" onclick="selectMatchPill('rounds', 5, this)">🌟 20 Soal Lengkap (5 Ronde)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-box">
+            <h3>👥 Nama Tim / Pemain</h3>
+            <div class="form-group">
+              <label class="form-label">Nama Tim 1 / Pemain 1:</label>
+              <input type="text" class="form-control" id="matchInputName1" value="Tim Garuda" maxlength="22" />
+            </div>
+            <div class="form-group" id="matchP2NameGroup">
+              <label class="form-label">Nama Tim 2 / Pemain 2:</label>
+              <input type="text" class="form-control" id="matchInputName2" value="Tim Komodo" maxlength="22" />
+            </div>
+            <div style="background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:12px;font-size:0.9rem;color:#78350f;">
+              <strong>💡 Cara Bermain:</strong><br/>
+              Klik/ketuk <strong>1 Kartu Gambar</strong> di sebelah kiri, lalu klik/ketuk <strong>Kartu Nama &amp; Deskripsi</strong> yang cocok di sebelah kanan untuk menghubungkan garisnya!
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:22px;">
+          <button class="btn btn-blue btn-lg" onclick="startMatchGame()" style="min-width:270px;">
+            <span>🖼️</span>
+            <span>MULAI COCOKKAN GAMBAR!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4B: ARENA GAME COCOKKAN GAMBAR BUDAYA
+         ====================================================================== -->
+    <section id="screenMatchGame" class="screen">
+      <div class="card">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <h2 class="section-title" style="font-size:1.35rem;">🖼️ Cocokkan Gambar &amp; Deskripsi Budaya</h2>
+            <div style="font-size:0.9rem;font-weight:800;color:#475569;" id="matchCategoryBadge">Kategori: Semua Budaya Nusantara</div>
+          </div>
+          <button class="btn btn-slate btn-sm" onclick="goHome()">🏠 Keluar</button>
+        </div>
+
+        <!-- HUD Skor Tim -->
+        <div class="hud-grid" id="matchHudGrid" style="padding:0;margin-bottom:12px;background:transparent;">
+          <div class="hud-player active-turn" id="matchHud1">
+            <div class="hud-info">
+              <h4><span>🧭</span> <span id="matchHudName1">Tim Garuda</span></h4>
+              <div class="hud-badges"><span class="mini-badge compass" id="matchHudPairs1">Cocok: 0 Pasang</span></div>
+            </div>
+            <div class="hud-score-box">
+              <div class="hud-score-val" id="matchHudScore1">0 Poin</div>
+              <div class="hud-progress-val" id="matchRoundInfo1">Ronde 1</div>
+            </div>
+          </div>
+
+          <div class="hud-player" id="matchHud2">
+            <div class="hud-info">
+              <h4><span>🏕️</span> <span id="matchHudName2">Tim Komodo</span></h4>
+              <div class="hud-badges"><span class="mini-badge compass" id="matchHudPairs2">Cocok: 0 Pasang</span></div>
+            </div>
+            <div class="hud-score-box">
+              <div class="hud-score-val" id="matchHudScore2">0 Poin</div>
+              <div class="hud-progress-val" id="matchRoundInfo2">Menunggu Giliran</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Giliran & Status Instruksi -->
+        <div class="quiz-top-meta">
+          <div class="turn-pill" id="matchTurnBanner">🧭 Giliran: Tim Garuda</div>
+          <div class="q-counter-pill" id="matchRoundCounter">Ronde 1 dari 2</div>
+        </div>
+
+        <div id="matchHintBanner" style="background:#fffbeb;border:2px solid #fde047;border-radius:14px;padding:10px 14px;font-weight:800;color:#92400e;text-align:center;">
+          👆 Langkah 1: Pilih salah satu <strong>Gambar Budaya</strong> di kolom kiri!
+        </div>
+
+        <!-- Papan Mencocokkan Kiri & Kanan + Garis SVG -->
+        <div class="match-board-wrapper" id="matchBoardWrapper">
+          <svg class="match-lines-svg" id="matchLinesSvg"></svg>
+          <div class="match-columns">
+            <div class="match-col" id="matchLeftCol"></div>
+            <div class="match-col" id="matchRightCol"></div>
+          </div>
+        </div>
+
+        <!-- Tombol Lanjut Ronde saat 4 Pasang Selesai -->
+        <div id="matchRoundCompleteBox" style="display:none;margin-top:16px;text-align:center;background:#f0fdf4;border:3px solid #22c55e;border-radius:18px;padding:16px;">
+          <div style="font-size:1.25rem;font-weight:900;color:#15803d;margin-bottom:8px;" id="matchRoundCompleteTitle">🎉 Hebat! Semua Gambar di Ronde Ini Berhasil Dihubungkan!</div>
+          <button class="btn btn-green btn-lg" id="btnNextMatchRound" onclick="nextMatchRound()">Lanjut ke Ronde Berikutnya ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: MENU GURU (BUAT / EDIT KUIS & KARTU GAMBAR)
          ====================================================================== -->
     <section id="screenTeacher" class="screen">
       <div class="card">
         <div class="section-header">
-          <h2 class="section-title">🧑‍🏫 Menu Guru: Editor Kuis Petualangan</h2>
+          <h2 class="section-title">🧑‍🏫 Menu Guru: Editor Kuis &amp; Kartu Gambar</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-green btn-sm" onclick="goToSetup()">🧭 Lanjut Petualangan</button>
+            <button class="btn btn-green btn-sm" onclick="goToSetup()">🗺️ Jelajah Peta</button>
+            <button class="btn btn-blue btn-sm" onclick="goToMatchSetup()">🖼️ Cocok Gambar</button>
             <button class="btn btn-slate btn-sm" onclick="goHome()">⬅ Menu Utama</button>
           </div>
         </div>
 
-        <!-- Toolbar Pengelolaan Kuis -->
-        <div class="teacher-toolbar">
-          <button class="btn btn-blue btn-sm" onclick="openQuestionModal()">➕ Tambah Soal</button>
-          <button class="btn btn-purple btn-sm" onclick="openBulkModal()">⚡ Input Cepat via Teks</button>
-          <button class="btn btn-green btn-sm" onclick="saveQuizToStorage()">💾 Simpan Kuis</button>
-          <button class="btn btn-slate btn-sm" onclick="loadQuizFromStorage(true)">📂 Muat Kuis</button>
-          <button class="btn btn-amber btn-sm" onclick="exportQuizJSON()">📤 Ekspor Kuis (JSON)</button>
-          <label class="btn btn-amber btn-sm" style="margin:0;">
-            📥 Impor Soal (JSON)
-            <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importQuizJSON(event)" />
-          </label>
-          <button class="btn btn-red btn-sm" onclick="confirmResetDefault()">🔄 Reset Soal Bawaan</button>
+        <!-- Tab Switcher Menu Guru -->
+        <div class="teacher-tabs">
+          <button type="button" class="teacher-tab-btn active" id="tabBtnQuiz" onclick="switchTeacherTab('quiz')">📝 Soal Jelajah Peta (<span id="tabCountQuiz">20</span>)</button>
+          <button type="button" class="teacher-tab-btn" id="tabBtnMatch" onclick="switchTeacherTab('match')">🖼️ Kartu Pasangan Gambar (<span id="tabCountMatch">20</span>)</button>
+          <button type="button" class="teacher-tab-btn" id="tabBtnRekap" onclick="switchTeacherTab('rekap')">📈 Rekap Nilai Siswa (<span id="tabCountRekap">0</span>)</button>
         </div>
 
-        <!-- Form Informasi Kuis -->
-        <div class="meta-grid">
-          <div>
-            <label class="form-label">Judul Paket Petualangan:</label>
-            <input type="text" class="form-control" id="metaTitle" placeholder="Judul Paket..." />
+        <!-- PANEL TAB 1: SOAL JELAJAH PETA -->
+        <div id="teacherPanelQuiz">
+          <div class="teacher-toolbar">
+            <button class="btn btn-blue btn-sm" onclick="openQuestionModal()">➕ Tambah Soal</button>
+            <button class="btn btn-purple btn-sm" onclick="openBulkModal()">⚡ Input Cepat via Teks</button>
+            <button class="btn btn-green btn-sm" onclick="saveQuizToStorage()">💾 Simpan Kuis</button>
+            <button class="btn btn-slate btn-sm" onclick="loadQuizFromStorage(true)">📂 Muat Kuis</button>
+            <button class="btn btn-amber btn-sm" onclick="exportQuizJSON()">📤 Ekspor Kuis (JSON)</button>
+            <label class="btn btn-amber btn-sm" style="margin:0;">
+              📥 Impor Soal (JSON)
+              <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importQuizJSON(event)" />
+            </label>
+            <button class="btn btn-red btn-sm" onclick="confirmResetDefault()">🔄 Reset Soal Bawaan</button>
           </div>
-          <div>
-            <label class="form-label">Mata Pelajaran:</label>
-            <input type="text" class="form-control" id="metaSubject" placeholder="IPAS" />
+
+          <!-- Form Informasi Kuis -->
+          <div class="meta-grid">
+            <div>
+              <label class="form-label">Judul Paket Petualangan:</label>
+              <input type="text" class="form-control" id="metaTitle" placeholder="Judul Paket..." />
+            </div>
+            <div>
+              <label class="form-label">Mata Pelajaran:</label>
+              <input type="text" class="form-control" id="metaSubject" placeholder="IPAS" />
+            </div>
+            <div>
+              <label class="form-label">Kelas:</label>
+              <input type="text" class="form-control" id="metaGrade" placeholder="4 SD" />
+            </div>
+            <div>
+              <label class="form-label">Topik Materi:</label>
+              <input type="text" class="form-control" id="metaTopic" placeholder="Kearifan Lokal dan Keragaman Budaya Indonesia" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label class="form-label">Deskripsi Singkat:</label>
+              <input type="text" class="form-control" id="metaDesc" placeholder="Deskripsi singkat untuk siswa..." />
+            </div>
           </div>
-          <div>
-            <label class="form-label">Kelas:</label>
-            <input type="text" class="form-control" id="metaGrade" placeholder="4 SD" />
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="font-size:1.2rem;color:#0f172a;">📋 Daftar Pos Pertanyaan (<span id="teacherQuestionCount">0</span> Soal)</h3>
           </div>
-          <div>
-            <label class="form-label">Topik Materi:</label>
-            <input type="text" class="form-control" id="metaTopic" placeholder="Kearifan Lokal dan Keragaman Budaya Indonesia" />
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label class="form-label">Deskripsi Singkat:</label>
-            <input type="text" class="form-control" id="metaDesc" placeholder="Deskripsi singkat untuk siswa..." />
-          </div>
+          <div id="teacherQuestionList"></div>
         </div>
 
-        <!-- Daftar Soal -->
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h3 style="font-size:1.2rem;color:#0f172a;">📋 Daftar Pos Pertanyaan (<span id="teacherQuestionCount">0</span> Soal)</h3>
+        <!-- PANEL TAB 2: KARTU PASANGAN GAMBAR -->
+        <div id="teacherPanelMatch" style="display:none;">
+          <div class="teacher-toolbar">
+            <button class="btn btn-blue btn-sm" onclick="openMatchCardModal()">➕ Tambah Kartu Gambar</button>
+            <button class="btn btn-green btn-sm" onclick="saveMatchCardsToStorage()">💾 Simpan Kartu Gambar</button>
+            <button class="btn btn-red btn-sm" onclick="resetMatchCardsDefault()">🔄 Reset 20 Kartu Bawaan</button>
+          </div>
+          <div id="teacherMatchList"></div>
         </div>
-        <div id="teacherQuestionList"></div>
+
+        <!-- PANEL TAB 3: REKAP NILAI SISWA & EKSPOR EXCEL -->
+        <div id="teacherPanelRekap" style="display:none;">
+          <!-- Pengaturan Koneksi Cloud Google Sheets (30+ Perangkat Siswa) -->
+          <div class="cloud-config-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <strong style="color:#0369a1;font-size:1.05rem;">☁️ Sinkronisasi Otomatis Google Sheets (30+ Perangkat Siswa)</strong>
+              <span class="key-badge">✓ Terhubung ke Google Apps Script</span>
+            </div>
+            <p style="font-size:0.88rem;color:#334155;margin-bottom:10px;">
+              Setiap kali siswa selesai bermain di HP/tablet masing-masing, nilai mereka otomatis terkirim ke tabel Google Sheets Anda.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="text" class="form-control" id="teacherSheetUrlInput" style="flex:1 1 320px;font-size:0.88rem;" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button class="btn btn-blue btn-sm" onclick="saveCustomSheetUrl()">💾 Simpan URL</button>
+              <button class="btn btn-amber btn-sm" onclick="testGoogleSheetConnection()">📡 Tes Kirim Data</button>
+            </div>
+          </div>
+
+          <div class="teacher-toolbar">
+            <button class="btn btn-green btn-sm" onclick="exportAllResultsToExcel()">📊 Unduh Rekap Lokal ke Excel</button>
+            <button class="btn btn-red btn-sm" onclick="openClearRekapModal()">🗑️ Hapus Riwayat Lokal</button>
+          </div>
+
+          <div class="rekap-summary-grid" id="rekapSummaryGrid">
+            <div class="rekap-stat-box">
+              <div class="val" id="rekapTotalSessions">0</div>
+              <div class="lbl">Total Sesi Siswa/Tim</div>
+            </div>
+            <div class="rekap-stat-box">
+              <div class="val" id="rekapAvgPct">0%</div>
+              <div class="lbl">Rata-rata Ketuntasan</div>
+            </div>
+            <div class="rekap-stat-box">
+              <div class="val" id="rekapMaxScore">0</div>
+              <div class="lbl">Skor Tertinggi</div>
+            </div>
+          </div>
+
+          <div id="rekapTableContainer"></div>
+        </div>
       </div>
     </section>
 
@@ -1827,11 +2420,18 @@
         <div class="motivation-quote" id="resultMotivation">🌟 Luar Biasa! Kamu Adalah Duta Budaya Nusantara yang Hebat! 🌟</div>
       </div>
 
+      <!-- Status Pengiriman Otomatis ke Google Sheets Guru -->
+      <div class="cloud-sync-banner" id="cloudSyncBanner">
+        <span id="cloudSyncText">⏳ Mengirim hasil ke Rekap Guru (Google Sheets)...</span>
+        <button type="button" class="btn btn-amber btn-sm" id="btnRetryCloudSync" style="display:none;" onclick="retryCloudSync()">🔄 Kirim Ulang</button>
+      </div>
+
       <div class="stats-compare-grid single-stat" id="resultStatsGrid"></div>
 
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px;">
-        <button class="btn btn-green btn-lg" onclick="startExpedition()">🧭 Jelajah Lagi</button>
-        <button class="btn btn-amber btn-lg" onclick="goToTeacher()">📝 Edit Soal</button>
+        <button class="btn btn-purple btn-lg" onclick="exportCurrentSessionToExcel()">📊 Unduh Hasil ke Excel</button>
+        <button class="btn btn-green btn-lg" id="btnPlayAgainResult" onclick="replayLastGame()">🧭 Jelajah Lagi</button>
+        <button class="btn btn-amber btn-lg" onclick="goToTeacher()">📝 Edit Soal &amp; Rekap</button>
         <button class="btn btn-blue btn-lg" onclick="goHome()">🏠 Kembali ke Menu</button>
       </div>
 
@@ -1854,29 +2454,103 @@
   <div class="modal-backdrop" id="modalHelp">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="font-size:1.4rem;color:#0369a1;">📖 Petunjuk Petualangan Nusantara</h3>
+        <h3 style="font-size:1.4rem;color:#0369a1;">📖 Petunjuk Bermain Petualangan Nusantara</h3>
         <button class="icon-btn" onclick="closeModal('modalHelp')">✖</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;font-size:1rem;">
-        <div style="background:#f0f9ff;padding:12px;border-radius:14px;border-left:5px solid #0284c7;">
-          <strong>1. Misi Penjelajah Nusantara:</strong><br/>
-          Jelajahi pulau-pulau Indonesia dari <strong>Sumatera</strong> hingga <strong>Papua</strong>! Setiap jawaban kuis yang benar akan membuka jalur baru, melangkahkan karaktermu ke pulau berikutnya, dan mengumpulkan <em>Lencana Budaya</em>.
+        <div style="background:#f0fdf4;padding:12px;border-radius:14px;border-left:5px solid #16a34a;">
+          <strong>1. Mode 1 — Jelajah Peta Nusantara:</strong><br/>
+          Jawab pertanyaan pilihan ganda tentang <em>Kearifan Lokal &amp; Keragaman Budaya Indonesia</em> untuk melangkahkan penjelajah dari <strong>Sumatera</strong> hingga <strong>Papua</strong> dan mengumpulkan Lencana Budaya!
+        </div>
+        <div style="background:#eff6ff;padding:12px;border-radius:14px;border-left:5px solid #2563eb;">
+          <strong>2. Mode 2 — Cocokkan Gambar Budaya:</strong><br/>
+          Ketuk <strong>1 Kartu Gambar</strong> (rumah adat, makanan khas, pakaian adat, atau kesenian) di kolom kiri, lalu ketuk <strong>Kartu Nama &amp; Deskripsi</strong> yang tepat di kolom kanan hingga garis hijau terhubung!
         </div>
         <div style="background:#fffbeb;padding:12px;border-radius:14px;border-left:5px solid #f59e0b;">
-          <strong>2. Item Bantuan Penjelajah Otomatis:</strong>
-          <ul style="margin-left:20px;margin-top:4px;">
-            <li>🧭 <strong>Kompas Nusantara:</strong> Aktif setelah 2 jawaban benar beruntun — memberi bonus poin eksplorasi ekstra!</li>
-            <li>🛡️ <strong>Perisai Adat:</strong> Aktif setelah 3 jawaban benar beruntun — melindungi penjelajah 1 kali saat salah jawab sehingga tetap bisa melangkah maju!</li>
-            <li>🔥 <strong>Obor Bhinneka:</strong> Bonus poin beruntun (streak) untuk setiap jawaban benar berturut-turut.</li>
-          </ul>
-        </div>
-        <div style="background:#f0fdf4;padding:12px;border-radius:14px;border-left:5px solid #16a34a;">
-          <strong>3. Panduan untuk Guru:</strong><br/>
-          Buka <strong>Buat / Edit Kuis (Menu Guru)</strong> untuk menambah soal, mengedit soal bawaan, menggunakan <em>Input Cepat via Teks</em>, atau menyimpan &amp; membagikan file kuis (JSON).
+          <strong>3. Item Bantuan &amp; Menu Guru:</strong><br/>
+          Kumpulkan <em>Kompas Nusantara</em>, <em>Perisai Adat</em>, dan <em>Obor Bhinneka</em> saat menjawab benar beruntun. Guru dapat menyesuaikan soal maupun kartu gambar melalui <strong>Menu Guru</strong>.
         </div>
       </div>
       <div style="text-align:right;margin-top:18px;">
-        <button class="btn btn-blue" onclick="closeModal('modalHelp')">Siap Berpetualang! 🧭</button>
+        <button class="btn btn-blue" onclick="closeModal('modalHelp')">Siap Bermain! 🧭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT KARTU PASANGAN GAMBAR -->
+  <div class="modal-backdrop" id="modalMatchCard">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1.35rem;color:#0369a1;" id="mCardModalTitle">➕ Tambah Kartu Pasangan Gambar</h3>
+        <button class="icon-btn" onclick="closeModal('modalMatchCard')">✖</button>
+      </div>
+      <input type="hidden" id="editMatchIdx" value="-1" />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Kategori Budaya:</label>
+          <select class="form-control" id="mInputCat">
+            <option value="rumah">🏠 Rumah Adat</option>
+            <option value="makanan">🍲 Makanan Khas</option>
+            <option value="pakaian">👘 Pakaian Adat &amp; Upacara</option>
+            <option value="seni">🎶 Seni, Musik &amp; Ibadah</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pilih Ilustrasi Gambar SVG:</label>
+          <select class="form-control" id="mInputIcon" onchange="previewMatchModalIcon()">
+            <option value="rumah_lamin">🏠 Rumah Panggung Panjang (Lamin)</option>
+            <option value="rumah_gadang">🏠 Rumah Atap Tanduk (Gadang)</option>
+            <option value="rumah_joglo">🏠 Rumah Tiang Sokoguru (Joglo)</option>
+            <option value="rumah_tongkonan">🏠 Rumah Atap Perahu (Tongkonan)</option>
+            <option value="rumah_honai">🏠 Rumah Bundar Jerami (Honai)</option>
+            <option value="rumah_kebaya">🏠 Rumah Teras Luas (Kebaya)</option>
+            <option value="amplang">🍘 Kerupuk Ikan (Amplang)</option>
+            <option value="gangan_manuk">🍲 Sayur Bening Ayam (Gangan Manuk)</option>
+            <option value="rendang">🍛 Hidangan Daging Rempah (Rendang)</option>
+            <option value="papeda">🥣 Bubur Sagu &amp; Ikan (Papeda)</option>
+            <option value="gudeg">🍲 Sajian Nangka Manis (Gudeg)</option>
+            <option value="coto">🥣 Sup Daging Rempah (Coto)</option>
+            <option value="kustim">👘 Busana Adat Kutai (Kustim)</option>
+            <option value="dayak_taa">👘 Busana Manik Dayak (Ta'a &amp; Sapei)</option>
+            <option value="bundo">👘 Busana Minang (Bundo Kanduang)</option>
+            <option value="baju_bodo">👘 Busana Sutra Bugis (Baju Bodo)</option>
+            <option value="erau">🎊 Upacara Adat (Erau / Pelas Benua)</option>
+            <option value="payas_agung">👘 Busana Mahkota Emas (Payas Agung)</option>
+            <option value="ulos">🧣 Kain Tenun Batak (Ulos)</option>
+            <option value="tari_jepen">💃 Penari Selendang (Tari Jepen)</option>
+            <option value="sampe">🎸 Alat Musik Petik Dayak (Sampe')</option>
+            <option value="sasando">🎵 Alat Musik Lontar (Sasando)</option>
+            <option value="angklung">🎶 Alat Musik Bambu (Angklung)</option>
+            <option value="mandau">🗡️ Senjata Tradisional (Mandau)</option>
+            <option value="masjid">🕌 Tempat Ibadah Masjid</option>
+            <option value="pura">🛕 Tempat Ibadah Pura</option>
+            <option value="wihara">🏛️ Tempat Ibadah Wihara</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="mModalIconPreview" style="height:82px;background:#f0f9ff;border:2px dashed #7dd3fc;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Nama Budaya / Rumah / Makanan:</label>
+          <input type="text" class="form-control" id="mInputName" placeholder="Contoh: Rumah Lamin" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Asal Daerah / Provinsi:</label>
+          <input type="text" class="form-control" id="mInputRegion" placeholder="Contoh: Kalimantan Timur" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Deskripsi Singkat (Ciri Khas / Fungsi):</label>
+        <textarea class="form-control" id="mInputDesc" rows="2" placeholder="Contoh: Rumah panggung panjang dari kayu ulin suku Dayak yang dihuni banyak keluarga secara rukun."></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
+        <button class="btn btn-slate" onclick="closeModal('modalMatchCard')">Batal</button>
+        <button class="btn btn-green" onclick="saveMatchCardForm()">💾 Simpan Kartu</button>
       </div>
     </div>
   </div>
@@ -1970,10 +2644,25 @@
     <div class="modal-box" style="max-width:440px;text-align:center;">
       <div style="font-size:3rem;margin-bottom:8px;">🔄</div>
       <h3 style="font-size:1.3rem;margin-bottom:8px;">Reset ke Soal Bawaan?</h3>
-      <p style="color:#475569;margin-bottom:18px;">Seluruh perubahan soal saat ini akan diganti kembali ke 12 soal bawaan Petualangan Kearifan Lokal &amp; Keragaman Budaya Indonesia.</p>
+      <p style="color:#475569;margin-bottom:18px;">Seluruh perubahan soal saat ini akan diganti kembali ke 20 soal bawaan Petualangan Kearifan Lokal &amp; Keragaman Budaya Indonesia.</p>
       <div style="display:flex;justify-content:center;gap:12px;">
         <button class="btn btn-slate" onclick="closeModal('modalResetConfirm')">Batal</button>
         <button class="btn btn-red" onclick="executeResetDefault()">Ya, Reset Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 5: KONFIRMASI HAPUS RIWAYAT NILAI SISWA
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalClearRekap">
+    <div class="modal-box" style="max-width:440px;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:8px;">🗑️</div>
+      <h3 style="font-size:1.3rem;margin-bottom:8px;">Hapus Semua Riwayat Nilai?</h3>
+      <p style="color:#475569;margin-bottom:18px;">Seluruh data nilai siswa/kelompok yang tersimpan di perangkat ini akan dihapus untuk memulai sesi kelas baru.</p>
+      <div style="display:flex;justify-content:center;gap:12px;">
+        <button class="btn btn-slate" onclick="closeModal('modalClearRekap')">Batal</button>
+        <button class="btn btn-red" onclick="executeClearRekap()">Ya, Hapus Semua</button>
       </div>
     </div>
   </div>
@@ -2807,6 +3496,8 @@
 
       const listEl = document.getElementById('teacherQuestionList');
       document.getElementById('teacherQuestionCount').textContent = quizData.questions.length;
+      const tabQuizEl = document.getElementById('tabCountQuiz');
+      if (tabQuizEl) tabQuizEl.textContent = quizData.questions.length;
 
       if (quizData.questions.length === 0) {
         listEl.innerHTML = `
@@ -3443,9 +4134,13 @@
       setBgmMode('victory');
       playSound('treasure');
       launchConfetti();
+      lastPlayedMode = 'explore';
 
       const p1 = gameState.players[0];
       const p2 = gameState.players[1];
+      const sessionRecords = recordExploreSessionResults();
+      lastSessionRecords = sessionRecords;
+      syncRecordsToGoogleSheets(sessionRecords);
 
       let titleText = '';
       let winnerIdx = 0;
@@ -3528,6 +4223,8 @@
         `;
       }).join('');
       document.getElementById('resultRecapList').innerHTML = recapHTML;
+      const replayBtn = document.getElementById('btnPlayAgainResult');
+      if (replayBtn) replayBtn.innerHTML = '🧭 Jelajah Lagi';
 
       showScreen('screenResult');
     }
@@ -3699,6 +4396,8 @@
       document.getElementById('paradeExplorer1').innerHTML = renderExplorerSVG('rimba', CHAR_COLORS[0]);
       document.getElementById('paradeExplorer2').innerHTML = renderExplorerSVG('putri', CHAR_COLORS[1]);
       loadQuizFromStorage(false);
+      loadMatchCardsFromStorage();
+      loadStudentResultsFromStorage();
     });
 
     window.addEventListener('resize', () => {
@@ -3707,7 +4406,1191 @@
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
       }
+      if (document.getElementById('screenMatchGame').classList.contains('active')) {
+        redrawAllMatchLines();
+      }
     });
+
+    /* ==========================================================================
+       12. BANK KARTU GAMBAR & LOGIKA GAME "COCOKKAN GAMBAR BUDAYA"
+       ========================================================================== */
+    const MATCH_STORAGE_KEY = 'petualangan_nusantara_match_cards_v2';
+
+    const DEFAULT_MATCH_CARDS = [
+      // 1-5: Rumah Adat (5 Kartu)
+      { id: 'c01', category: 'rumah', icon: 'rumah_lamin', name: 'Rumah Lamin', region: 'Kalimantan Timur', clue: 'Rumah Adat Panggung', desc: 'Rumah panggung panjang dari kayu ulin suku Dayak yang dihuni banyak keluarga secara rukun.' },
+      { id: 'c02', category: 'rumah', icon: 'rumah_gadang', name: 'Rumah Gadang', region: 'Sumatera Barat', clue: 'Rumah Adat Gonjong', desc: 'Rumah adat suku Minangkabau dengan atap melengkung runcing menyerupai tanduk kerbau (gonjong).' },
+      { id: 'c03', category: 'rumah', icon: 'rumah_joglo', name: 'Rumah Joglo', region: 'Jawa Tengah & DIY', clue: 'Rumah Adat Soko Guru', desc: 'Rumah adat kayu jati dengan empat tiang utama penyangga atap (soko guru) berbentuk limas.' },
+      { id: 'c04', category: 'rumah', icon: 'rumah_tongkonan', name: 'Rumah Tongkonan', region: 'Sulawesi Selatan', clue: 'Rumah Adat Atap Perahu', desc: 'Rumah adat suku Toraja dengan atap melengkung menyerupai perahu dan ukiran tanduk kerbau.' },
+      { id: 'c05', category: 'rumah', icon: 'rumah_honai', name: 'Rumah Honai', region: 'Papua', clue: 'Rumah Adat Bundar', desc: 'Rumah adat berbentuk bundar berdinding kayu dengan atap jerami mengerucut untuk menahan dingin.' },
+
+      // 6-10: Makanan Khas Daerah (5 Kartu)
+      { id: 'c06', category: 'makanan', icon: 'amplang', name: 'Amplang', region: 'Bontang & Samarinda', clue: 'Kerupuk Ikan Gurih', desc: 'Kerupuk ikan gurih berbentuk lonjong khas pesisir Kalimantan Timur berbahan ikan tenggiri atau pipih.' },
+      { id: 'c07', category: 'makanan', icon: 'gangan_manuk', name: 'Gangan Manuk', region: 'Kalimantan Timur', clue: 'Sayur Bening Ayam', desc: 'Sayur bening ayam hangat dengan kuah segar yang disajikan saat makan bersama keluarga.' },
+      { id: 'c08', category: 'makanan', icon: 'rendang', name: 'Rendang', region: 'Sumatera Barat', clue: 'Masakan Daging Rempah', desc: 'Masakan daging berbumbu santan dan rempah yang dimasak lama hingga kering dan tahan lama.' },
+      { id: 'c09', category: 'makanan', icon: 'papeda', name: 'Papeda', region: 'Papua & Maluku', clue: 'Bubur Sagu Tradisional', desc: 'Makanan pokok berupa bubur sagu bertekstur kenyal seperti lem yang disantap dengan kuah ikan kuning.' },
+      { id: 'c10', category: 'makanan', icon: 'coto', name: 'Coto Makassar', region: 'Sulawesi Selatan', clue: 'Sup Daging Berempah', desc: 'Hidangan berkuah kental dari kaldu daging sapi dengan racikan kacang tanah sangrai dan ketupat.' },
+
+      // 11-14: Pakaian Adat & Tradisi Upacara (4 Kartu)
+      { id: 'c11', category: 'pakaian', icon: 'kustim', name: 'Busana Kustim', region: 'Kutai (Kaltim)', clue: 'Pakaian Kebesaran Kutai', desc: 'Pakaian kebesaran berbahan beludru gelap dengan hiasan sulaman benang emas pada upacara adat Kutai.' },
+      { id: 'c12', category: 'pakaian', icon: 'dayak_taa', name: "Ta'a dan Sapei Sapaq", region: 'Dayak (Kaltim)', clue: 'Busana Manik-Manik', desc: 'Pakaian adat suku Dayak berhiaskan manik-manik warna-warni dan mahkota bulu burung enggang.' },
+      { id: 'c13', category: 'pakaian', icon: 'baju_bodo', name: 'Baju Bodo', region: 'Sulawesi Selatan', clue: 'Pakaian Adat Bugis', desc: 'Pakaian adat perempuan suku Bugis-Makassar berbentuk segi empat berlengan pendek dengan warna cerah.' },
+      { id: 'c14', category: 'pakaian', icon: 'erau', name: 'Upacara Erau / Pelas Benua', region: 'Bontang & Kaltim', clue: 'Upacara Adat Syukuran', desc: 'Upacara adat syukuran masyarakat Kutai dan Bontang untuk menjaga kelestarian alam serta kerukunan warga.' },
+
+      // 15-20: Tari, Musik, Senjata Tradisional & Tempat Ibadah (6 Kartu)
+      { id: 'c15', category: 'seni', icon: 'tari_jepen', name: 'Tari Jepen', region: 'Kutai (Kaltim)', clue: 'Tarian Ceria Selendang', desc: 'Tarian ceria suku Kutai menggunakan selendang sebagai ungkapan syukur dengan iringan musik Tingkilan.' },
+      { id: 'c16', category: 'seni', icon: 'sampe', name: "Alat Musik Sampe'", region: 'Kalimantan Timur', clue: 'Alat Musik Petik Dayak', desc: 'Alat musik petik tradisional suku Dayak berbentuk menyerupai perahu dengan ukiran khas.' },
+      { id: 'c17', category: 'seni', icon: 'sasando', name: 'Sasando', region: 'Nusa Tenggara Timur', clue: 'Alat Musik Daun Lontar', desc: 'Alat musik petik tradisional dari Pulau Rote yang memiliki wadah resonansi dari daun lontar.' },
+      { id: 'c18', category: 'seni', icon: 'mandau', name: 'Mandau', region: 'Kalimantan', clue: 'Senjata Tradisional Dayak', desc: 'Senjata tradisional khas suku Dayak dengan bilah besi berukir dan gagang dari tanduk atau kayu.' },
+      { id: 'c19', category: 'seni', icon: 'wihara', name: 'Wihara', region: 'Seluruh Indonesia', clue: 'Tempat Ibadah Buddha', desc: 'Tempat ibadah bagi umat beragama Buddha untuk bersembahyang dan merayakan hari raya Waisak.' },
+      { id: 'c20', category: 'seni', icon: 'pura', name: 'Pura', region: 'Bali & Nusantara', clue: 'Tempat Ibadah Hindu', desc: 'Tempat suci peribadatan umat beragama Hindu dengan ciri khas gerbang candi bentar dan pelinggih.' }
+    ];
+
+    let matchCardsBank = JSON.parse(JSON.stringify(DEFAULT_MATCH_CARDS));
+
+    const matchSetupState = {
+      mode: '2P',
+      pairsPerRound: 4,
+      rounds: 2,
+      category: 'all'
+    };
+
+    let matchGameState = null;
+
+    function renderCulturalItemSVG(iconKey) {
+      const svgs = {
+        rumah_lamin: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="10" y="68" width="120" height="8" rx="3" fill="#4ade80"/>
+          <rect x="24" y="46" width="6" height="24" fill="#78350f"/><rect x="46" y="46" width="6" height="24" fill="#78350f"/>
+          <rect x="88" y="46" width="6" height="24" fill="#78350f"/><rect x="110" y="46" width="6" height="24" fill="#78350f"/>
+          <rect x="16" y="28" width="108" height="20" rx="2" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+          <path d="M22 33 L32 33 M44 33 L54 33 M86 33 L96 33 M108 33 L116 33" stroke="#fde047" stroke-width="3"/>
+          <polygon points="8,28 28,10 112,10 132,28" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+          <polygon points="24,10 28,3 34,10" fill="#ef4444"/><polygon points="106,10 112,3 116,10" fill="#ef4444"/>
+          <rect x="64" y="46" width="12" height="24" fill="#d97706"/>
+        </svg>`,
+        rumah_gadang: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="12" y="70" width="116" height="8" rx="3" fill="#4ade80"/>
+          <rect x="30" y="44" width="80" height="26" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <rect x="44" y="50" width="12" height="12" fill="#fde047"/><rect x="84" y="50" width="12" height="12" fill="#fde047"/>
+          <rect x="64" y="50" width="12" height="20" fill="#78350f"/>
+          <path d="M16 44 Q42 34 32 8 Q54 32 70 30 Q86 32 108 8 Q98 34 124 44 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+        </svg>`,
+        rumah_joglo: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="12" y="70" width="116" height="8" rx="3" fill="#4ade80"/>
+          <rect x="26" y="46" width="88" height="24" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+          <rect x="62" y="50" width="16" height="20" fill="#fef3c7"/>
+          <polygon points="14,46 42,28 98,28 126,46" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+          <polygon points="42,28 70,8 98,28" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+        </svg>`,
+        rumah_tongkonan: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="14" y="70" width="112" height="8" rx="3" fill="#4ade80"/>
+          <rect x="44" y="44" width="52" height="26" fill="#78350f"/>
+          <path d="M36 44 L44 32 L96 32 L104 44 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+          <path d="M16 14 Q70 36 124 14 L106 34 L34 34 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+        </svg>`,
+        rumah_honai: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="14" y="70" width="112" height="8" rx="3" fill="#4ade80"/>
+          <rect x="40" y="44" width="60" height="26" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+          <path d="M62 70 L62 54 Q70 48 78 54 L78 70 Z" fill="#451a03"/>
+          <path d="M30 46 Q70 6 110 46 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+          <path d="M46 34 L42 45 M70 24 L70 45 M94 34 L98 45" stroke="#b45309" stroke-width="2"/>
+        </svg>`,
+        rumah_kebaya: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="12" y="70" width="116" height="8" rx="3" fill="#4ade80"/>
+          <rect x="24" y="44" width="92" height="26" fill="#fef3c7" stroke="#15803d" stroke-width="2"/>
+          <rect x="30" y="54" width="80" height="4" fill="#16a34a"/>
+          <polygon points="16,44 70,14 124,44" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+          <path d="M22 44 L32 49 L42 44 L52 49 L62 44 L72 49 L82 44 L92 49 L102 44 L112 49 L118 44" fill="none" stroke="#16a34a" stroke-width="3"/>
+        </svg>`,
+        amplang: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <ellipse cx="70" cy="64" rx="54" ry="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <ellipse cx="52" cy="52" rx="18" ry="8" transform="rotate(-18 52 52)" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="86" cy="52" rx="18" ry="8" transform="rotate(15 86 52)" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="68" cy="43" rx="19" ry="8" transform="rotate(-6 68 43)" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+          <ellipse cx="72" cy="57" rx="17" ry="7" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+        </svg>`,
+        gangan_manuk: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <path d="M28 42 Q28 74 70 74 Q112 74 112 42 Z" fill="#0284c7" stroke="#075985" stroke-width="2.5"/>
+          <ellipse cx="70" cy="42" rx="42" ry="9" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="58" cy="42" r="6" fill="#d97706"/><circle cx="78" cy="43" r="6" fill="#b45309"/>
+          <circle cx="68" cy="39" r="3" fill="#16a34a"/><circle cx="86" cy="40" r="2.5" fill="#16a34a"/>
+          <path d="M56 26 Q52 18 58 12 M70 24 Q66 16 72 10 M84 26 Q80 18 86 12" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>`,
+        rendang: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <ellipse cx="70" cy="64" rx="54" ry="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <path d="M32 58 Q70 28 108 58 Z" fill="#7c2d12"/>
+          <rect x="46" y="44" width="16" height="12" rx="5" fill="#9a3412" stroke="#431407" stroke-width="1.5"/>
+          <rect x="66" y="40" width="18" height="13" rx="5" fill="#7c2d12" stroke="#431407" stroke-width="1.5"/>
+          <rect x="82" y="47" width="15" height="11" rx="5" fill="#9a3412" stroke="#431407" stroke-width="1.5"/>
+          <path d="M56 36 Q70 30 82 35" stroke="#ef4444" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`,
+        papeda: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <path d="M30 42 Q30 74 70 74 Q110 74 110 42 Z" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+          <ellipse cx="70" cy="42" rx="40" ry="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <path d="M58 42 Q70 24 82 42" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+          <line x1="48" y1="16" x2="72" y2="38" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          <line x1="92" y1="16" x2="68" y2="38" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        gudeg: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <ellipse cx="70" cy="64" rx="52" ry="12" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+          <circle cx="54" cy="52" r="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <ellipse cx="80" cy="54" rx="16" ry="9" fill="#92400e"/>
+          <ellipse cx="74" cy="42" rx="8" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        </svg>`,
+        coto: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <path d="M30 42 Q30 74 70 74 Q110 74 110 42 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <ellipse cx="70" cy="42" rx="40" ry="9" fill="#d97706"/>
+          <rect x="52" y="38" width="10" height="7" rx="2" fill="#78350f"/><rect x="74" y="39" width="11" height="7" rx="2" fill="#78350f"/>
+          <circle cx="66" cy="43" r="3" fill="#22c55e"/>
+        </svg>`,
+        kustim: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <polygon points="70,8 60,20 80,20" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+          <circle cx="70" cy="27" r="9" fill="#fed7aa"/>
+          <path d="M50 38 L90 38 L96 76 L44 76 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+          <path d="M56 38 L70 54 L84 38" fill="none" stroke="#fde047" stroke-width="3"/>
+          <rect x="48" y="56" width="44" height="6" fill="#f59e0b"/>
+        </svg>`,
+        dayak_taa: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <path d="M62 18 L54 4 M70 16 L70 2 M78 18 L86 4" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="70" cy="26" r="9" fill="#fed7aa"/>
+          <path d="M50 37 L90 37 L95 76 L45 76 Z" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+          <circle cx="62" cy="46" r="3" fill="#fde047"/><circle cx="70" cy="46" r="3" fill="#ef4444"/><circle cx="78" cy="46" r="3" fill="#22c55e"/>
+          <rect x="47" y="58" width="46" height="16" fill="#dc2626"/>
+          <polygon points="56,62 60,70 52,70" fill="#fde047"/><polygon points="70,62 74,70 66,70" fill="#fde047"/><polygon points="84,62 88,70 80,70" fill="#fde047"/>
+        </svg>`,
+        bundo: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <path d="M48 22 Q70 26 92 22 L84 10 Q70 20 56 10 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+          <circle cx="70" cy="28" r="9" fill="#fed7aa"/>
+          <path d="M48 39 L92 39 L98 76 L42 76 Z" fill="#b91c1c" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M54 39 L86 76" stroke="#fde047" stroke-width="5"/>
+        </svg>`,
+        baju_bodo: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <circle cx="70" cy="24" r="9" fill="#fed7aa"/>
+          <rect x="42" y="34" width="56" height="24" rx="4" fill="#f43f5e" stroke="#fde047" stroke-width="2"/>
+          <rect x="48" y="58" width="44" height="20" fill="#10b981" stroke="#fde047" stroke-width="2"/>
+          <line x1="48" y1="68" x2="92" y2="68" stroke="#fde047" stroke-width="2"/>
+        </svg>`,
+        erau: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <line x1="16" y1="14" x2="124" y2="14" stroke="#f59e0b" stroke-width="2.5"/>
+          <polygon points="24,14 31,26 38,14" fill="#ef4444"/><polygon points="48,14 55,26 62,14" fill="#fde047"/>
+          <polygon points="78,14 85,26 92,14" fill="#22c55e"/><polygon points="102,14 109,26 116,14" fill="#0ea5e9"/>
+          <rect x="34" y="42" width="72" height="32" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          <path d="M26 42 Q70 22 114 42 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
+          <circle cx="70" cy="58" r="7" fill="#fef08a"/>
+        </svg>`,
+        payas_agung: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <polygon points="54,20 70,3 86,20" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          <circle cx="70" cy="28" r="9" fill="#fed7aa"/>
+          <path d="M50 38 L90 38 L95 76 L45 76 Z" fill="#7e22ce" stroke="#fde047" stroke-width="2"/>
+          <rect x="48" y="54" width="44" height="8" fill="#f59e0b"/>
+        </svg>`,
+        ulos: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="34" y="14" width="72" height="56" rx="4" fill="#991b1b" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="34" y1="26" x2="106" y2="26" stroke="#f8fafc" stroke-width="3"/>
+          <line x1="34" y1="42" x2="106" y2="42" stroke="#f59e0b" stroke-width="4"/>
+          <line x1="34" y1="58" x2="106" y2="58" stroke="#f8fafc" stroke-width="3"/>
+          <path d="M38 70 L38 78 M54 70 L54 78 M70 70 L70 78 M86 70 L86 78 M102 70 L102 78" stroke="#1e293b" stroke-width="2"/>
+        </svg>`,
+        tari_jepen: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <circle cx="70" cy="22" r="9" fill="#fed7aa"/>
+          <circle cx="70" cy="12" r="5" fill="#1e293b"/>
+          <path d="M54 33 L86 33 L92 74 L48 74 Z" fill="#16a34a" stroke="#fde047" stroke-width="2"/>
+          <path d="M36 28 Q70 52 104 28" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        </svg>`,
+        sampe: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <g transform="rotate(-28 70 44)">
+            <rect x="16" y="39" width="48" height="10" rx="3" fill="#78350f"/>
+            <path d="M62 32 L114 34 L122 44 L114 54 L62 56 Z" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
+            <line x1="20" y1="42" x2="112" y2="42" stroke="#fef08a" stroke-width="1.5"/>
+            <line x1="20" y1="46" x2="112" y2="46" stroke="#fef08a" stroke-width="1.5"/>
+          </g>
+        </svg>`,
+        sasando: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <path d="M34 62 A38 38 0 1 1 106 62 Q70 74 34 62 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="65" y="14" width="10" height="62" rx="3" fill="#78350f"/>
+          <line x1="56" y1="22" x2="56" y2="62" stroke="#92400e" stroke-width="1.5"/>
+          <line x1="84" y1="22" x2="84" y2="62" stroke="#92400e" stroke-width="1.5"/>
+        </svg>`,
+        angklung: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="34" y="12" width="6" height="62" rx="2" fill="#92400e"/>
+          <rect x="67" y="12" width="6" height="62" rx="2" fill="#92400e"/>
+          <rect x="100" y="12" width="6" height="62" rx="2" fill="#92400e"/>
+          <rect x="28" y="66" width="84" height="8" rx="3" fill="#78350f"/>
+          <rect x="44" y="18" width="18" height="48" rx="3" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+          <rect x="78" y="28" width="16" height="38" rx="3" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+        </svg>`,
+        mandau: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <g transform="rotate(-24 70 44)">
+            <rect x="18" y="39" width="24" height="10" rx="3" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+            <path d="M18 39 Q12 33 22 33" stroke="#ef4444" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M42 38 L114 36 L124 44 L112 50 L42 49 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <line x1="48" y1="43" x2="104" y2="42" stroke="#f59e0b" stroke-width="2"/>
+          </g>
+        </svg>`,
+        masjid: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="26" y="44" width="88" height="32" fill="#f8fafc" stroke="#059669" stroke-width="2"/>
+          <path d="M44 44 Q70 12 96 44 Z" fill="#10b981" stroke="#047857" stroke-width="2"/>
+          <circle cx="70" cy="14" r="4" fill="#f59e0b"/>
+          <rect x="22" y="24" width="10" height="52" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+          <rect x="108" y="24" width="10" height="52" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+          <path d="M62 76 L62 56 Q70 48 78 56 L78 76 Z" fill="#047857"/>
+        </svg>`,
+        pura: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="20" y="68" width="100" height="8" fill="#78716c"/>
+          <polygon points="34,68 46,24 58,24 58,68" fill="#57534e" stroke="#292524" stroke-width="2"/>
+          <polygon points="106,68 94,24 82,24 82,68" fill="#57534e" stroke="#292524" stroke-width="2"/>
+          <polygon points="60,44 70,12 80,44" fill="#1e293b"/>
+        </svg>`,
+        wihara: `<svg viewBox="0 0 140 85" style="width:100%;height:100%;">
+          <rect x="28" y="46" width="84" height="28" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <polygon points="18,46 70,26 122,46" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          <polygon points="34,30 70,12 106,30" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+          <circle cx="70" cy="58" r="8" fill="#fde047"/>
+        </svg>`
+      };
+      return svgs[iconKey] || svgs.rumah_lamin;
+    }
+
+    function loadMatchCardsFromStorage() {
+      try {
+        const raw = localStorage.getItem(MATCH_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length >= 4) {
+            matchCardsBank = parsed;
+          }
+        }
+      } catch (e) {}
+      updateMatchCountBadges();
+    }
+
+    function saveMatchCardsToStorage() {
+      try {
+        localStorage.setItem(MATCH_STORAGE_KEY, JSON.stringify(matchCardsBank));
+        updateMatchCountBadges();
+        showToast('💾 Kartu Pasangan Gambar berhasil disimpan!');
+      } catch (e) {
+        showToast('⚠️ Gagal menyimpan kartu gambar.');
+      }
+    }
+
+    function updateMatchCountBadges() {
+      const cnt = matchCardsBank.length;
+      const homeBadge = document.getElementById('homeMatchCount');
+      const tabBadge = document.getElementById('tabCountMatch');
+      if (homeBadge) homeBadge.textContent = `${cnt} Kartu Gambar`;
+      if (tabBadge) tabBadge.textContent = cnt;
+    }
+
+    function goToMatchSetup() {
+      playSound('click');
+      stopTimer();
+      stopConfetti();
+      setBgmMode('menu');
+      showScreen('screenMatchSetup');
+    }
+
+    function selectMatchPill(group, val, el) {
+      playSound('click');
+      matchSetupState[group] = val;
+      el.parentElement.querySelectorAll('.pill-option').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      if (group === 'mode') {
+        document.getElementById('matchP2NameGroup').style.display = val === '2P' ? 'block' : 'none';
+      }
+    }
+
+    function startMatchGame() {
+      const cat = document.getElementById('matchCategorySelect').value;
+      matchSetupState.category = cat;
+      let pairsPerRound = matchSetupState.pairsPerRound || 4;
+      let totalRounds = matchSetupState.rounds;
+
+      // Jika memilih paket 20 Soal Lengkap (5 Ronde), pastikan 4 pasang per ronde agar ke-20 kartu tampil semua tanpa terpotong
+      if (totalRounds === 5 && cat === 'all') {
+        pairsPerRound = 4;
+      }
+
+      let pool = cat === 'all'
+        ? [...matchCardsBank]
+        : matchCardsBank.filter(c => c.category === cat);
+
+      if (pool.length < pairsPerRound) {
+        showToast(`⚠️ Kategori ini memiliki kurang dari ${pairsPerRound} kartu, menampilkan semua kategori.`);
+        pool = [...matchCardsBank];
+      }
+
+      const needed = totalRounds * pairsPerRound;
+
+      let deck = [];
+      while (deck.length < needed) {
+        deck = deck.concat([...pool].sort(() => Math.random() - 0.5));
+      }
+      deck = deck.slice(0, needed);
+
+      const p1Name = document.getElementById('matchInputName1').value.trim() || 'Tim Garuda';
+      const p2Name = document.getElementById('matchInputName2').value.trim() || 'Tim Komodo';
+
+      const players = [{ id: 1, name: p1Name, score: 0, matchedPairs: 0, wrongTries: 0 }];
+      if (matchSetupState.mode === '2P') {
+        players.push({ id: 2, name: p2Name, score: 0, matchedPairs: 0, wrongTries: 0 });
+      }
+
+      matchGameState = {
+        mode: matchSetupState.mode,
+        pairsPerRound,
+        totalRounds,
+        currentRound: 0, // 0-indexed
+        deck,
+        players,
+        selectedLeftId: null,
+        selectedRightId: null,
+        matchedIds: [],
+        roundHistory: [],
+        roundStartTime: Date.now()
+      };
+
+      const catLabels = {
+        all: 'Semua Kategori Budaya Nusantara',
+        rumah: 'Rumah Adat & Deskripsinya',
+        makanan: 'Makanan Khas Daerah',
+        pakaian: 'Pakaian Adat & Upacara',
+        seni: 'Seni, Alat Musik & Tempat Ibadah'
+      };
+      document.getElementById('matchCategoryBadge').textContent = `Kategori: ${catLabels[cat] || 'Budaya Nusantara'}`;
+
+      const hudGrid = document.getElementById('matchHudGrid');
+      const hud2 = document.getElementById('matchHud2');
+      if (matchSetupState.mode === '2P') {
+        hudGrid.classList.remove('single-hud');
+        hud2.style.display = 'flex';
+        document.getElementById('matchHudName2').textContent = p2Name;
+      } else {
+        hudGrid.classList.add('single-hud');
+        hud2.style.display = 'none';
+      }
+      document.getElementById('matchHudName1').textContent = p1Name;
+
+      initAudio();
+      setBgmMode('explore');
+      showScreen('screenMatchGame');
+      renderMatchRound();
+    }
+
+    function getMatchActivePlayerIdx() {
+      if (matchGameState.mode === '1P') return 0;
+      return matchGameState.currentRound % 2;
+    }
+
+    function renderMatchRound() {
+      const rIdx = matchGameState.currentRound;
+      const perRound = matchGameState.pairsPerRound || 4;
+      const start = rIdx * perRound;
+      const roundItems = matchGameState.deck.slice(start, start + perRound);
+
+      matchGameState.selectedLeftId = null;
+      matchGameState.selectedRightId = null;
+      matchGameState.matchedIds = [];
+      matchGameState.roundStartTime = Date.now();
+
+      const activeIdx = getMatchActivePlayerIdx();
+      const activePlayer = matchGameState.players[activeIdx];
+
+      document.getElementById('matchHud1').classList.toggle('active-turn', activeIdx === 0);
+      if (matchGameState.mode === '2P') {
+        document.getElementById('matchHud2').classList.toggle('active-turn', activeIdx === 1);
+      }
+
+      document.getElementById('matchTurnBanner').textContent = `🧭 Giliran: ${activePlayer.name}`;
+      document.getElementById('matchRoundCounter').textContent = `Ronde ${rIdx + 1} dari ${matchGameState.totalRounds}`;
+      document.getElementById('matchRoundCompleteBox').style.display = 'none';
+      document.getElementById('matchHintBanner').innerHTML =
+        '👆 Langkah 1: Pilih salah satu <strong>Gambar Budaya</strong> di kolom kiri!';
+
+      const leftShuffled = [...roundItems].sort(() => Math.random() - 0.5);
+      const rightShuffled = [...roundItems].sort(() => Math.random() - 0.5);
+
+      document.getElementById('matchLeftCol').innerHTML =
+        `<div class="match-col-header">🖼️ Gambar Budaya</div>` +
+        leftShuffled.map(item => `
+          <div class="match-card match-left-card" id="mLeft_${item.id}" onclick="selectMatchLeft('${item.id}')">
+            <div class="match-svg-box">${renderCulturalItemSVG(item.icon)}</div>
+            <span class="match-clue-tag">${escapeHTML(item.clue || 'Budaya Nusantara')}</span>
+            <span class="anchor-dot" id="dotLeft_${item.id}"></span>
+          </div>
+        `).join('');
+
+      document.getElementById('matchRightCol').innerHTML =
+        `<div class="match-col-header">🏷️ Nama &amp; Deskripsi Budaya</div>` +
+        rightShuffled.map(item => `
+          <div class="match-card match-right-card" id="mRight_${item.id}" onclick="selectMatchRight('${item.id}')">
+            <span class="anchor-dot" id="dotRight_${item.id}"></span>
+            <div class="match-name-title">${escapeHTML(item.name)}</div>
+            <span class="match-region-pill">📍 ${escapeHTML(item.region)}</span>
+            <div class="match-desc-text">${escapeHTML(item.desc)}</div>
+          </div>
+        `).join('');
+
+      document.getElementById('matchLinesSvg').innerHTML = '';
+      updateMatchHUD();
+    }
+
+    function selectMatchLeft(id) {
+      if (matchGameState.matchedIds.includes(id)) return;
+      playSound('click');
+
+      document.querySelectorAll('.match-left-card').forEach(el => el.classList.remove('selected'));
+      matchGameState.selectedLeftId = id;
+      const el = document.getElementById(`mLeft_${id}`);
+      if (el) el.classList.add('selected');
+
+      document.getElementById('matchHintBanner').innerHTML =
+        '👉 Langkah 2: Sekarang pilih <strong>Nama &amp; Deskripsi</strong> yang cocok di kolom kanan!';
+
+      if (matchGameState.selectedRightId) {
+        evaluateMatchPair();
+      }
+    }
+
+    function selectMatchRight(id) {
+      if (matchGameState.matchedIds.includes(id)) return;
+      playSound('click');
+
+      document.querySelectorAll('.match-right-card').forEach(el => el.classList.remove('selected'));
+      matchGameState.selectedRightId = id;
+      const el = document.getElementById(`mRight_${id}`);
+      if (el) el.classList.add('selected');
+
+      if (!matchGameState.selectedLeftId) {
+        document.getElementById('matchHintBanner').innerHTML =
+          '👈 Bagus! Sekarang pilih <strong>Gambar Budaya</strong> di kolom kiri yang sesuai!';
+      } else {
+        evaluateMatchPair();
+      }
+    }
+
+    function evaluateMatchPair() {
+      const leftId = matchGameState.selectedLeftId;
+      const rightId = matchGameState.selectedRightId;
+      const leftEl = document.getElementById(`mLeft_${leftId}`);
+      const rightEl = document.getElementById(`mRight_${rightId}`);
+      const activePlayer = matchGameState.players[getMatchActivePlayerIdx()];
+
+      if (leftId === rightId) {
+        // Pasangan Benar!
+        matchGameState.matchedIds.push(leftId);
+        matchGameState.selectedLeftId = null;
+        matchGameState.selectedRightId = null;
+
+        leftEl.classList.remove('selected');
+        rightEl.classList.remove('selected');
+        leftEl.classList.add('matched');
+        rightEl.classList.add('matched');
+
+        const elapsed = (Date.now() - matchGameState.roundStartTime) / 1000;
+        const speedBonus = elapsed < 15 ? 25 : elapsed < 30 ? 15 : 5;
+        activePlayer.score += 100 + speedBonus;
+        activePlayer.matchedPairs++;
+
+        const matchedItem = matchGameState.deck.find(it => it.id === leftId);
+        if (matchedItem) {
+          matchGameState.roundHistory.push({
+            playerName: activePlayer.name,
+            item: matchedItem
+          });
+        }
+
+        playSound('correct');
+        launchCorrectFireworks();
+        redrawAllMatchLines();
+        updateMatchHUD();
+
+        document.getElementById('matchHintBanner').innerHTML =
+          `🎉 <strong>Tepat Sekali!</strong> ${escapeHTML(matchedItem ? matchedItem.name : '')} berhasil terhubung! (+${100 + speedBonus} Poin)`;
+
+        const targetPairs = matchGameState.pairsPerRound || 4;
+        if (matchGameState.matchedIds.length === targetPairs) {
+          const isLastRound = matchGameState.currentRound + 1 >= matchGameState.totalRounds;
+          document.getElementById('matchRoundCompleteTitle').textContent =
+            `🎉 Luar Biasa, ${activePlayer.name}! Ke-${targetPairs} Pasangan Berhasil Dihubungkan!`;
+          const btnNext = document.getElementById('btnNextMatchRound');
+          btnNext.textContent = isLastRound ? '🏆 Lihat Hasil Akhir!' : 'Lanjut ke Ronde Berikutnya ➔';
+          document.getElementById('matchRoundCompleteBox').style.display = 'block';
+        }
+      } else {
+        // Pasangan Salah -> Tampilkan garis merah sebentar lalu hilangkan agar siswa bisa mencoba lagi
+        activePlayer.wrongTries++;
+        playSound('wrong');
+        drawTempWrongLine(leftId, rightId);
+
+        leftEl.classList.add('wrong-shake');
+        rightEl.classList.add('wrong-shake');
+        document.getElementById('matchHintBanner').innerHTML =
+          '💡 <strong>Belum cocok nih!</strong> Coba perhatikan lagi ciri gambar dan asal daerahnya ya!';
+
+        setTimeout(() => {
+          leftEl.classList.remove('selected', 'wrong-shake');
+          rightEl.classList.remove('selected', 'wrong-shake');
+          matchGameState.selectedLeftId = null;
+          matchGameState.selectedRightId = null;
+          redrawAllMatchLines();
+        }, 550);
+      }
+    }
+
+    function getAnchorCoords(dotEl, boardRect) {
+      const r = dotEl.getBoundingClientRect();
+      return {
+        x: r.left - boardRect.left + r.width / 2,
+        y: r.top - boardRect.top + r.height / 2
+      };
+    }
+
+    function createCurvePath(p1, p2) {
+      const dx = Math.abs(p2.x - p1.x) * 0.45;
+      return `M ${p1.x} ${p1.y} C ${p1.x + dx} ${p1.y}, ${p2.x - dx} ${p2.y}, ${p2.x} ${p2.y}`;
+    }
+
+    function redrawAllMatchLines() {
+      const svg = document.getElementById('matchLinesSvg');
+      const board = document.getElementById('matchBoardWrapper');
+      if (!svg || !board || !matchGameState) return;
+      const boardRect = board.getBoundingClientRect();
+
+      svg.innerHTML = matchGameState.matchedIds.map(id => {
+        const dL = document.getElementById(`dotLeft_${id}`);
+        const dR = document.getElementById(`dotRight_${id}`);
+        if (!dL || !dR) return '';
+        const p1 = getAnchorCoords(dL, boardRect);
+        const p2 = getAnchorCoords(dR, boardRect);
+        return `<path d="${createCurvePath(p1, p2)}" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />`;
+      }).join('');
+    }
+
+    function drawTempWrongLine(leftId, rightId) {
+      redrawAllMatchLines();
+      const svg = document.getElementById('matchLinesSvg');
+      const board = document.getElementById('matchBoardWrapper');
+      const dL = document.getElementById(`dotLeft_${leftId}`);
+      const dR = document.getElementById(`dotRight_${rightId}`);
+      if (!svg || !board || !dL || !dR) return;
+      const boardRect = board.getBoundingClientRect();
+      const p1 = getAnchorCoords(dL, boardRect);
+      const p2 = getAnchorCoords(dR, boardRect);
+      svg.innerHTML += `<path d="${createCurvePath(p1, p2)}" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />`;
+    }
+
+    function updateMatchHUD() {
+      matchGameState.players.forEach((p, idx) => {
+        const num = idx + 1;
+        document.getElementById(`matchHudScore${num}`).textContent = `${p.score} Poin`;
+        document.getElementById(`matchHudPairs${num}`).textContent = `Cocok: ${p.matchedPairs} Pasang`;
+      });
+    }
+
+    function nextMatchRound() {
+      playSound('click');
+      if (matchGameState.currentRound + 1 >= matchGameState.totalRounds) {
+        finishMatchGame();
+        return;
+      }
+      matchGameState.currentRound++;
+      renderMatchRound();
+    }
+
+    function finishMatchGame() {
+      setBgmMode('victory');
+      playSound('treasure');
+      launchConfetti();
+      lastPlayedMode = 'match';
+
+      const p1 = matchGameState.players[0];
+      const p2 = matchGameState.players[1];
+      const sessionRecords = recordMatchSessionResults();
+      lastSessionRecords = sessionRecords;
+      syncRecordsToGoogleSheets(sessionRecords);
+      let titleText = '';
+      let winnerIdx = 0;
+
+      if (matchGameState.mode === '1P') {
+        titleText = `🏆 Hebat, ${p1.name}! Semua Gambar Budaya Berhasil Dicocokkan! 🏆`;
+      } else if (p1.score > p2.score) {
+        titleText = `🏆 Selamat! ${p1.name} Memenangkan Tantangan Gambar Budaya! 🏆`;
+        winnerIdx = 0;
+      } else if (p2.score > p1.score) {
+        titleText = `🏆 Selamat! ${p2.name} Memenangkan Tantangan Gambar Budaya! 🏆`;
+        winnerIdx = 1;
+      } else {
+        titleText = `🤝 Luar Biasa! Kedua Tim Meraih Skor Seri! 🤝`;
+        winnerIdx = -1;
+      }
+
+      document.getElementById('resultWinnerTitle').textContent = titleText;
+      document.getElementById('resultSubtitle').textContent = 'Tantangan Menghubungkan Gambar & Deskripsi Budaya Selesai!';
+      document.getElementById('resultMotivation').textContent = '🌟 Kamu Semakin Mengenal Keragaman Rumah Adat, Makanan, & Budaya Indonesia! 🌟';
+
+      const statsGrid = document.getElementById('resultStatsGrid');
+      statsGrid.className = `stats-compare-grid ${matchGameState.mode === '1P' ? 'single-stat' : ''}`;
+      statsGrid.innerHTML = matchGameState.players.map((p, idx) => {
+        const isWin = matchGameState.mode === '1P' || idx === winnerIdx;
+        return `
+          <div class="stat-card ${isWin ? 'winner-card' : ''}">
+            <h3 style="font-size:1.25rem;color:#0f172a;margin-bottom:10px;">${isWin ? '👑 ' : ''}${escapeHTML(p.name)}</h3>
+            <div class="stat-row"><span>⭐ Total Skor:</span><strong>${p.score} Poin</strong></div>
+            <div class="stat-row"><span>🖼️ Pasangan Gambar Cocok:</span><strong style="color:#16a34a;">${p.matchedPairs} Pasang</strong></div>
+            <div class="stat-row"><span>🔄 Percobaan Ulang:</span><strong>${p.wrongTries} Kali</strong></div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('resultRecapList').innerHTML = matchGameState.roundHistory.map((entry, idx) => `
+        <div class="recap-item is-correct" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div style="width:82px;height:56px;flex-shrink:0;">${renderCulturalItemSVG(entry.item.icon)}</div>
+          <div style="flex:1 1 260px;">
+            <div style="font-size:0.82rem;font-weight:800;color:#0369a1;">#${idx + 1} • ${escapeHTML(entry.item.region)} (${escapeHTML(entry.playerName)})</div>
+            <div style="font-weight:900;font-size:1.08rem;color:#0f172a;">${escapeHTML(entry.item.name)}</div>
+            <div style="font-size:0.92rem;color:#334155;">${escapeHTML(entry.item.desc)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const replayBtn = document.getElementById('btnPlayAgainResult');
+      if (replayBtn) replayBtn.innerHTML = '🖼️ Main Cocok Gambar Lagi';
+
+      showScreen('screenResult');
+    }
+
+    function replayLastGame() {
+      playSound('click');
+      if (lastPlayedMode === 'match') {
+        startMatchGame();
+      } else {
+        startExpedition();
+      }
+    }
+
+    /* ==========================================================================
+       13. EDITOR MENU GURU UNTUK KARTU PASANGAN GAMBAR
+       ========================================================================== */
+    function switchTeacherTab(tab) {
+      playSound('click');
+      document.getElementById('tabBtnQuiz').classList.toggle('active', tab === 'quiz');
+      document.getElementById('tabBtnMatch').classList.toggle('active', tab === 'match');
+      document.getElementById('tabBtnRekap').classList.toggle('active', tab === 'rekap');
+      document.getElementById('teacherPanelQuiz').style.display = tab === 'quiz' ? 'block' : 'none';
+      document.getElementById('teacherPanelMatch').style.display = tab === 'match' ? 'block' : 'none';
+      document.getElementById('teacherPanelRekap').style.display = tab === 'rekap' ? 'block' : 'none';
+      if (tab === 'match') renderTeacherMatchList();
+      if (tab === 'rekap') renderTeacherRekapTable();
+    }
+
+    function renderTeacherMatchList() {
+      const listEl = document.getElementById('teacherMatchList');
+      updateMatchCountBadges();
+      listEl.innerHTML = matchCardsBank.map((c, idx) => `
+        <div class="question-list-item" style="align-items:center;">
+          <div style="width:78px;height:54px;flex-shrink:0;">${renderCulturalItemSVG(c.icon)}</div>
+          <div class="q-item-content">
+            <div class="q-item-title">${idx + 1}. ${escapeHTML(c.name)} <span class="match-region-pill">📍 ${escapeHTML(c.region)}</span></div>
+            <div class="q-item-meta">${escapeHTML(c.desc)}</div>
+          </div>
+          <div class="q-item-actions">
+            <button class="btn btn-blue btn-sm" onclick="openMatchCardModal(${idx})">✏️ Edit</button>
+            <button class="btn btn-red btn-sm" onclick="deleteMatchCard(${idx})">🗑️ Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openMatchCardModal(idx = -1) {
+      playSound('click');
+      document.getElementById('editMatchIdx').value = idx;
+      if (idx >= 0 && matchCardsBank[idx]) {
+        const c = matchCardsBank[idx];
+        document.getElementById('mCardModalTitle').textContent = `✏️ Edit Kartu Gambar #${idx + 1}`;
+        document.getElementById('mInputCat').value = c.category;
+        document.getElementById('mInputIcon').value = c.icon;
+        document.getElementById('mInputName').value = c.name;
+        document.getElementById('mInputRegion').value = c.region;
+        document.getElementById('mInputDesc').value = c.desc;
+      } else {
+        document.getElementById('mCardModalTitle').textContent = '➕ Tambah Kartu Pasangan Gambar';
+        document.getElementById('mInputCat').value = 'rumah';
+        document.getElementById('mInputIcon').value = 'rumah_lamin';
+        document.getElementById('mInputName').value = '';
+        document.getElementById('mInputRegion').value = '';
+        document.getElementById('mInputDesc').value = '';
+      }
+      previewMatchModalIcon();
+      openModal('modalMatchCard');
+    }
+
+    function previewMatchModalIcon() {
+      const iconKey = document.getElementById('mInputIcon').value;
+      document.getElementById('mModalIconPreview').innerHTML =
+        `<div style="width:110px;height:74px;">${renderCulturalItemSVG(iconKey)}</div>`;
+    }
+
+    function saveMatchCardForm() {
+      const idx = parseInt(document.getElementById('editMatchIdx').value, 10);
+      const category = document.getElementById('mInputCat').value;
+      const icon = document.getElementById('mInputIcon').value;
+      const name = document.getElementById('mInputName').value.trim();
+      const region = document.getElementById('mInputRegion').value.trim();
+      const desc = document.getElementById('mInputDesc').value.trim();
+
+      if (!name || !region || !desc) {
+        showToast('⚠️ Mohon lengkapi nama budaya, asal daerah, dan deskripsinya!');
+        return;
+      }
+
+      const clueMap = {
+        rumah: 'Rumah Adat Nusantara',
+        makanan: 'Makanan Khas Daerah',
+        pakaian: 'Pakaian Adat & Tradisi',
+        seni: 'Seni & Tempat Ibadah'
+      };
+
+      const item = {
+        id: idx >= 0 ? matchCardsBank[idx].id : `custom_${Date.now()}`,
+        category,
+        icon,
+        name,
+        region,
+        clue: clueMap[category] || 'Budaya Nusantara',
+        desc
+      };
+
+      if (idx >= 0) {
+        matchCardsBank[idx] = item;
+        showToast('✅ Kartu gambar berhasil diperbarui!');
+      } else {
+        matchCardsBank.push(item);
+        showToast('✅ Kartu gambar baru berhasil ditambahkan!');
+      }
+      playSound('correct');
+      closeModal('modalMatchCard');
+      renderTeacherMatchList();
+    }
+
+    function deleteMatchCard(idx) {
+      if (matchCardsBank.length <= 4) {
+        showToast('⚠️ Minimal harus tersedia 4 kartu gambar agar permainan dapat berjalan.');
+        return;
+      }
+      playSound('click');
+      matchCardsBank.splice(idx, 1);
+      renderTeacherMatchList();
+      showToast('🗑️ Kartu gambar telah dihapus.');
+    }
+
+    function resetMatchCardsDefault() {
+      playSound('click');
+      matchCardsBank = JSON.parse(JSON.stringify(DEFAULT_MATCH_CARDS));
+      localStorage.removeItem(MATCH_STORAGE_KEY);
+      renderTeacherMatchList();
+      showToast('🔄 Kartu gambar dikembalikan ke 20 kartu bawaan!');
+    }
+
+    /* ==========================================================================
+       14. REKAP HASIL BELAJAR SISWA, SINKRONISASI GOOGLE SHEETS & EKSPOR EXCEL
+       ========================================================================== */
+    const DEFAULT_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyk-mv0krv1ulKZM--10aTYNoMcKNuyuvUmbGOJ1eQm3zVEqAwji-FFElEkDzsA-r16/exec';
+    const SHEET_URL_STORAGE_KEY = 'petualangan_nusantara_gsheet_url_v1';
+    const RESULTS_STORAGE_KEY = 'petualangan_nusantara_student_results_v1';
+    let studentResultsHistory = [];
+    let lastSessionRecords = [];
+    let lastPlayedMode = 'explore';
+
+    function getGoogleSheetUrl() {
+      try {
+        const saved = localStorage.getItem(SHEET_URL_STORAGE_KEY);
+        if (saved && saved.trim().startsWith('https://script.google.com/')) {
+          return saved.trim();
+        }
+      } catch (e) {}
+      return DEFAULT_GOOGLE_SHEET_URL;
+    }
+
+    function saveCustomSheetUrl() {
+      playSound('click');
+      const inputEl = document.getElementById('teacherSheetUrlInput');
+      const val = inputEl ? inputEl.value.trim() : '';
+      if (!val.startsWith('https://script.google.com/')) {
+        showToast('⚠️ URL harus berawalan https://script.google.com/...');
+        return;
+      }
+      try {
+        localStorage.setItem(SHEET_URL_STORAGE_KEY, val);
+        showToast('💾 URL Google Sheets berhasil diperbarui!');
+      } catch (e) {}
+    }
+
+    async function sendSingleRecordToSheet(url, rec) {
+      const payload = {
+        waktu: rec.timestamp,
+        nama: rec.playerName,
+        mode: rec.mode,
+        benar: rec.correct,
+        salah: rec.wrong,
+        total: rec.total,
+        skor: rec.score,
+        persen: `${rec.percentage}%`,
+        predikat: rec.predikat
+      };
+
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function syncRecordsToGoogleSheets(records) {
+      const banner = document.getElementById('cloudSyncBanner');
+      const textEl = document.getElementById('cloudSyncText');
+      const retryBtn = document.getElementById('btnRetryCloudSync');
+      if (!banner || !textEl) return;
+
+      const sheetUrl = getGoogleSheetUrl();
+      banner.className = 'cloud-sync-banner';
+      textEl.textContent = '⏳ Mengirim hasil jawaban ke Rekap Guru (Google Sheets)...';
+      if (retryBtn) retryBtn.style.display = 'none';
+
+      try {
+        for (const rec of records) {
+          await sendSingleRecordToSheet(sheetUrl, rec);
+        }
+        banner.className = 'cloud-sync-banner synced';
+        textEl.textContent = '☁️ Nilai otomatis terkirim ke Rekap Guru (Google Sheets)!';
+        if (retryBtn) retryBtn.style.display = 'inline-flex';
+      } catch (err) {
+        banner.className = 'cloud-sync-banner sync-error';
+        textEl.textContent = '⚠️ Koneksi internet tidak stabil. Klik "Kirim Ulang" agar nilai masuk ke Rekap Guru.';
+        if (retryBtn) retryBtn.style.display = 'inline-flex';
+      }
+    }
+
+    function retryCloudSync() {
+      playSound('click');
+      if (lastSessionRecords && lastSessionRecords.length > 0) {
+        syncRecordsToGoogleSheets(lastSessionRecords);
+      }
+    }
+
+    async function testGoogleSheetConnection() {
+      playSound('click');
+      const sheetUrl = getGoogleSheetUrl();
+      const sample = {
+        timestamp: formatIndonesianTimestamp(),
+        playerName: 'Tes Koneksi Guru (Contoh)',
+        mode: 'Uji Coba Sinkronisasi',
+        correct: 10,
+        wrong: 0,
+        total: 10,
+        score: 1000,
+        percentage: 100,
+        predikat: 'Sangat Baik'
+      };
+      showToast('📡 Mengirim baris uji coba ke Google Sheets...');
+      try {
+        await sendSingleRecordToSheet(sheetUrl, sample);
+        playSound('correct');
+        showToast('✅ Terkirim! Silakan cek baris baru di Google Sheets Anda.');
+      } catch (e) {
+        showToast('⚠️ Gagal mengirim tes koneksi. Periksa jaringan internet.');
+      }
+    }
+
+    function loadStudentResultsFromStorage() {
+      try {
+        const raw = localStorage.getItem(RESULTS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            studentResultsHistory = parsed;
+          }
+        }
+      } catch (e) {}
+      updateRekapTabBadge();
+    }
+
+    function saveStudentResultsToStorage() {
+      try {
+        localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(studentResultsHistory));
+      } catch (e) {}
+      updateRekapTabBadge();
+    }
+
+    function updateRekapTabBadge() {
+      const el = document.getElementById('tabCountRekap');
+      if (el) el.textContent = studentResultsHistory.length;
+    }
+
+    function formatIndonesianTimestamp(dateObj = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      const d = pad(dateObj.getDate());
+      const m = pad(dateObj.getMonth() + 1);
+      const y = dateObj.getFullYear();
+      const h = pad(dateObj.getHours());
+      const min = pad(dateObj.getMinutes());
+      return `${d}/${m}/${y} ${h}:${min}`;
+    }
+
+    function getPredikat(pct) {
+      if (pct >= 85) return { label: 'Sangat Baik', css: 'predikat-sb' };
+      if (pct >= 70) return { label: 'Baik', css: 'predikat-b' };
+      if (pct >= 55) return { label: 'Cukup', css: 'predikat-c' };
+      return { label: 'Perlu Bimbingan', css: 'predikat-pb' };
+    }
+
+    function recordExploreSessionResults() {
+      const timestamp = formatIndonesianTimestamp();
+      const sessionId = `EXP_${Date.now()}`;
+      const records = gameState.players.map((p, idx) => {
+        const totalSoal = gameState.postsPerPlayer;
+        const benar = p.correct;
+        const salah = p.wrong;
+        const pct = totalSoal > 0 ? Math.round((benar / totalSoal) * 100) : 0;
+        const pred = getPredikat(pct);
+        const roleLabel = gameState.mode === '2P' ? ` (Tim ${idx + 1})` : ' (Mandiri)';
+
+        return {
+          id: `${sessionId}_${idx}`,
+          timestamp,
+          mode: 'Jelajah Peta Nusantara',
+          playerName: `${p.name}${roleLabel}`,
+          correct: benar,
+          wrong: salah,
+          total: totalSoal,
+          score: p.score,
+          percentage: pct,
+          predikat: pred.label
+        };
+      });
+
+      studentResultsHistory = records.concat(studentResultsHistory);
+      saveStudentResultsToStorage();
+      return records;
+    }
+
+    function recordMatchSessionResults() {
+      const timestamp = formatIndonesianTimestamp();
+      const sessionId = `MCH_${Date.now()}`;
+      const perRound = matchGameState.pairsPerRound || 4;
+      const totalRounds = matchGameState.totalRounds;
+
+      const records = matchGameState.players.map((p, idx) => {
+        // Hitung jatah ronde masing-masing tim pada mode 2P atau seluruh ronde pada 1P
+        let playerRounds = totalRounds;
+        if (matchGameState.mode === '2P') {
+          playerRounds = idx === 0 ? Math.ceil(totalRounds / 2) : Math.floor(totalRounds / 2);
+        }
+        const totalTarget = Math.max(p.matchedPairs, playerRounds * perRound);
+        const benar = p.matchedPairs;
+        const salah = p.wrongTries;
+        const pct = totalTarget > 0 ? Math.min(100, Math.round((benar / totalTarget) * 100)) : 0;
+        const pred = getPredikat(pct);
+        const roleLabel = matchGameState.mode === '2P' ? ` (Tim ${idx + 1})` : ' (Mandiri)';
+
+        return {
+          id: `${sessionId}_${idx}`,
+          timestamp,
+          mode: 'Cocokkan Gambar Budaya',
+          playerName: `${p.name}${roleLabel}`,
+          correct: benar,
+          wrong: salah,
+          total: totalTarget,
+          score: p.score,
+          percentage: pct,
+          predikat: pred.label
+        };
+      });
+
+      studentResultsHistory = records.concat(studentResultsHistory);
+      saveStudentResultsToStorage();
+      return records;
+    }
+
+    function renderTeacherRekapTable() {
+      updateRekapTabBadge();
+      const urlInput = document.getElementById('teacherSheetUrlInput');
+      if (urlInput) urlInput.value = getGoogleSheetUrl();
+
+      const total = studentResultsHistory.length;
+      document.getElementById('rekapTotalSessions').textContent = total;
+
+      if (total === 0) {
+        document.getElementById('rekapAvgPct').textContent = '0%';
+        document.getElementById('rekapMaxScore').textContent = '0';
+        document.getElementById('rekapTableContainer').innerHTML = `
+          <div style="text-align:center;padding:30px;background:#f8fafc;border:3px dashed #cbd5e1;border-radius:18px;color:#475569;">
+            <div style="font-size:2.4rem;margin-bottom:6px;">📋</div>
+            <p style="font-weight:800;font-size:1.05rem;">Belum ada riwayat nilai siswa yang tersimpan.</p>
+            <p style="font-size:0.9rem;margin-top:4px;">Nilai akan otomatis tercatat setiap kali siswa menyelesaikan permainan.</p>
+          </div>`;
+        return;
+      }
+
+      const avgPct = Math.round(studentResultsHistory.reduce((acc, r) => acc + r.percentage, 0) / total);
+      const maxScore = Math.max(...studentResultsHistory.map(r => r.score));
+      document.getElementById('rekapAvgPct').textContent = `${avgPct}%`;
+      document.getElementById('rekapMaxScore').textContent = `${maxScore} Poin`;
+
+      const rowsHTML = studentResultsHistory.map((r, idx) => {
+        const pred = getPredikat(r.percentage);
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHTML(r.timestamp)}</td>
+            <td><strong>${escapeHTML(r.playerName)}</strong></td>
+            <td>${escapeHTML(r.mode)}</td>
+            <td style="color:#16a34a;">${r.correct}</td>
+            <td style="color:#dc2626;">${r.wrong}</td>
+            <td>${r.total}</td>
+            <td><strong>${r.score}</strong></td>
+            <td><strong>${r.percentage}%</strong></td>
+            <td><span class="predikat-pill ${pred.css}">${escapeHTML(r.predikat)}</span></td>
+          </tr>`;
+      }).join('');
+
+      document.getElementById('rekapTableContainer').innerHTML = `
+        <div class="rekap-table-wrap">
+          <table class="rekap-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Tanggal &amp; Waktu</th>
+                <th>Nama Siswa / Tim</th>
+                <th>Mode Permainan</th>
+                <th>Benar</th>
+                <th>Salah</th>
+                <th>Total Soal</th>
+                <th>Skor Akhir</th>
+                <th>Ketuntasan</th>
+                <th>Predikat</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHTML}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function downloadExcelHTMLFile(records, filenamePrefix, reportTitle) {
+      if (!records || records.length === 0) {
+        showToast('⚠️ Tidak ada data nilai untuk diunduh ke Excel.');
+        return;
+      }
+
+      const subject = (quizData.meta && quizData.meta.subject) || 'IPAS';
+      const grade = (quizData.meta && quizData.meta.grade) || '4 SD';
+      const topic = (quizData.meta && quizData.meta.topic) || 'Kearifan Lokal dan Keragaman Budaya Indonesia';
+
+      const tableRows = records.map((r, idx) => `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td style="text-align:center;">${escapeHTML(r.timestamp)}</td>
+          <td>${escapeHTML(r.playerName)}</td>
+          <td>${escapeHTML(r.mode)}</td>
+          <td style="text-align:center;">${r.correct}</td>
+          <td style="text-align:center;">${r.wrong}</td>
+          <td style="text-align:center;">${r.total}</td>
+          <td style="text-align:center;font-weight:bold;">${r.score}</td>
+          <td style="text-align:center;font-weight:bold;">${r.percentage}%</td>
+          <td style="text-align:center;">${escapeHTML(r.predikat)}</td>
+        </tr>
+      `).join('');
+
+      const excelDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <style>
+            body { font-family: Arial, sans-serif; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #334155; padding: 8px 10px; font-size: 11pt; }
+            th { background-color: #0284c7; color: #ffffff; font-weight: bold; text-align: center; }
+            .title-cell { font-size: 14pt; font-weight: bold; border: none; padding: 4px 0; }
+            .meta-cell { font-size: 10pt; border: none; padding: 2px 0; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <tr><td colspan="10" class="title-cell">${escapeHTML(reportTitle)}</td></tr>
+            <tr><td colspan="10" class="meta-cell">Mata Pelajaran: ${escapeHTML(subject)} | Kelas: ${escapeHTML(grade)} | Topik: ${escapeHTML(topic)}</td></tr>
+            <tr><td colspan="10" class="meta-cell">Tanggal Unduh: ${escapeHTML(formatIndonesianTimestamp())}</td></tr>
+            <tr><td colspan="10" style="border:none;height:10px;"></td></tr>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Tanggal &amp; Waktu Selesai</th>
+                <th>Nama Pemain / Tim</th>
+                <th>Mode Permainan</th>
+                <th>Jumlah Benar</th>
+                <th>Jumlah Salah</th>
+                <th>Total Soal</th>
+                <th>Skor Akhir</th>
+                <th>Persentase Ketuntasan (%)</th>
+                <th>Predikat</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        </body>
+        </html>`;
+
+      const blob = new Blob(['\uFEFF' + excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateSlug = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `${filenamePrefix}_${dateSlug}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      playSound('correct');
+      showToast('📊 File Excel berhasil diunduh!');
+    }
+
+    function exportCurrentSessionToExcel() {
+      downloadExcelHTMLFile(
+        lastSessionRecords,
+        'Hasil_Sesi_Petualangan_Nusantara',
+        'LAPORAN HASIL BELAJAR SISWA - PETUALANGAN NUSANTARA'
+      );
+    }
+
+    function exportAllResultsToExcel() {
+      downloadExcelHTMLFile(
+        studentResultsHistory,
+        'Rekap_Nilai_Kelas4_Petualangan_Nusantara',
+        'REKAPITULASI NILAI SISWA - PETUALANGAN NUSANTARA (IPAS KELAS 4 SD)'
+      );
+    }
+
+    function openClearRekapModal() {
+      playSound('click');
+      if (studentResultsHistory.length === 0) {
+        showToast('ℹ️ Riwayat nilai sudah kosong.');
+        return;
+      }
+      openModal('modalClearRekap');
+    }
+
+    function executeClearRekap() {
+      studentResultsHistory = [];
+      localStorage.removeItem(RESULTS_STORAGE_KEY);
+      closeModal('modalClearRekap');
+      renderTeacherRekapTable();
+      showToast('🗑️ Seluruh riwayat nilai siswa telah dihapus.');
+    }
   </script>
 </body>
 </html>
